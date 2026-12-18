@@ -1,0 +1,304 @@
+---
+import { T, PATH, WA } from '../i18n.js';
+import { HEX, COLS, SH } from '../shapes.js';
+const { lang } = Astro.props;
+const d = T[lang];
+const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const client = { prod: d.prod, col: d.col, des: d.des, msg: d.msg, COLS, WA, size: lang };
+---
+
+
+<style is:global>
+nav{position:sticky;top:0;z-index:9;background:rgba(13,12,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b3)}
+nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:21px}
+.logo small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
+nav ul a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--b3);border-radius:999px;overflow:hidden;margin-inline-start:auto}
+.lang a{display:grid;place-items:center;text-decoration:none;background:none;border:0;color:var(--mute);font:600 14px Archivo,"Noto Sans Arabic",sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.lang a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:860px){nav ul{display:none}}
+</style>
+<nav><div class="in">
+  <a class="logo" href={PATH[lang]} aria-label="TellMe">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f3ead8"/><path d="M9 11h22v5h-8.5v16h-5V16H9z" fill="#0d0c0b"/><path d="M7 31c8 3 19 1 27-9" stroke="#e8452c" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <span>TellMe<small class="tf">ⵜⵍⵎⵉ</small></span>
+  </a>
+  <ul>
+    <li><a href="#collections" set:html={d.n1}></a></li>
+    <li><a href="#imi" set:html={d.n2}></a></li>
+    <li><a href="#custom" set:html={d.n3}></a></li>
+    <li><a href="#gros" set:html={d.n4}></a></li>
+    <li><a href="#commande" set:html={d.n5}></a></li>
+  </ul>
+  <div class="lang" role="group" aria-label="Language">
+    {['fr','ar','en'].map(l=> <a href={PATH[l]} hreflang={l} aria-current={l===lang?'page':undefined}>{l==='fr'?'FR':l==='ar'?'ع':'EN'}</a>)}
+  </div>
+</div></nav>
+
+<style is:global>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
+.hero .tag{color:var(--red);font-weight:700;margin-bottom:14px}
+.hero .lead{margin:18px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.rack{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.rack{order:-1}}
+</style>
+<header id="top" class="band"><div class="in hero">
+  <div>
+    <p class="tag" set:html={d.h0}></p>
+    <h1 set:html={d.h1}></h1>
+    <p class="lead" set:html={d.h2}></p>
+    <div class="acts">
+      <a class="btn wa wa-link" href={wa(d.hello)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span set:html={d.b1}></span></a>
+      <a class="btn" href="#collections" set:html={d.b2}></a>
+    </div>
+  </div>
+  <svg class="rack" viewBox="0 0 640 460" role="img" aria-label="Portant avec un T-shirt Imi Ouaddar, un hoodie bordeaux et un hoodie rose">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8452c"/><stop offset="1" stop-color="#f6b15a"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24211e"/><stop offset="1" stop-color="#151311"/></linearGradient>
+      <clipPath id="sun"><circle cx="0" cy="0" r="46"/></clipPath>
+    </defs>
+    <rect width="640" height="460" rx="22" fill="url(#wall)"/>
+    <ellipse cx="320" cy="438" rx="260" ry="12" fill="#000" opacity=".45"/>
+    <rect x="70" y="58" width="500" height="9" rx="4.5" fill="#8d8273"/>
+    <rect x="70" y="58" width="500" height="3" rx="1.5" fill="#c9bea9"/>
+    <rect x="96" y="60" width="8" height="380" fill="#5c544a"/><rect x="536" y="60" width="8" height="380" fill="#5c544a"/>
+    <!-- burgundy hoodie -->
+    <g transform="translate(150 70)">
+      <path d="M-4 -10 q4 -12 8 0" stroke="#c9bea9" stroke-width="3" fill="none"/>
+      <path d="M-46 8 h92 l-18 22 h-56z" fill="#c9bea9" opacity=".6"/>
+      <path d="M-40 18 C-60 22 -80 40 -88 70 L-100 210 L-74 214 L-62 110 L-58 300 L58 300 L62 110 L74 214 L100 210 L88 70 C80 40 60 22 40 18 C30 44 -30 44 -40 18z" fill="#6e1f2a"/>
+      <path d="M40 18 C60 22 80 40 88 70 L100 210 L74 214 L62 110 L58 300 L20 300 C40 200 46 90 40 18z" fill="#561722"/>
+      <path d="M-40 18 C-30 50 30 50 40 18 C30 30 -30 30 -40 18z" fill="#4a121b"/>
+      <path d="M-44 230 h88 l-6 40 h-76z" fill="#561722"/>
+      <circle cx="0" cy="110" r="16" fill="#f3ead8"/><path d="M-8 103h16v4h-6v13h-4v-13h-6z" fill="#6e1f2a"/>
+    </g>
+    <!-- cream tee with Imi Ouaddar print -->
+    <g transform="translate(320 70)">
+      <path d="M-4 -10 q4 -12 8 0" stroke="#c9bea9" stroke-width="3" fill="none"/>
+      <path d="M-34 14 L-100 44 L-82 108 L-60 98 L-60 300 L60 300 L60 98 L82 108 L100 44 L34 14 C24 34 -24 34 -34 14z" fill="#efe4cf"/>
+      <path d="M34 14 L100 44 L82 108 L60 98 L60 300 L28 300 C46 200 48 80 34 14z" fill="#d9cdb5"/>
+      <path d="M-34 14 C-24 34 24 34 34 14 C24 24 -24 24 -34 14z" fill="#c9bea9"/>
+      <g transform="translate(0 150)">
+        <g clip-path="url(#sun)">
+          <rect x="-46" y="-46" width="92" height="92" fill="url(#sky)"/>
+          <rect x="-46" y="8" width="92" height="40" fill="#2a3e5c"/>
+          <rect x="-46" y="14" width="92" height="3" fill="#f6b15a" opacity=".7"/>
+          <rect x="-46" y="24" width="92" height="2" fill="#f6b15a" opacity=".45"/>
+          <path d="M14 10 q4 -30 -2 -52" stroke="#1d1410" stroke-width="4" fill="none"/>
+          <path d="M12 -42 q-22 -6 -34 8 q16 -4 34 -8z M12 -42 q20 -12 34 0 q-18 -2 -34 0z M12 -42 q-8 18 -26 24 q10 -14 26 -24z M12 -42 q14 10 22 28 q-14 -12 -22 -28z" fill="#1d1410"/>
+        </g>
+        <text y="70" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="#1d1410">IMI OUADDAR</text>
+        <text y="88" text-anchor="middle" font-family="'Noto Sans Tifinagh',sans-serif" font-size="12" fill="#e8452c">ⵉⵎⵉ ⵡⴰⴷⴷⴰⵔ</text>
+      </g>
+    </g>
+    <!-- pink hoodie -->
+    <g transform="translate(490 70)">
+      <path d="M-4 -10 q4 -12 8 0" stroke="#c9bea9" stroke-width="3" fill="none"/>
+      <path d="M-40 18 C-60 22 -76 40 -82 70 L-92 200 L-68 204 L-58 110 L-54 290 L54 290 L58 110 L68 204 L92 200 L82 70 C76 40 60 22 40 18 C30 44 -30 44 -40 18z" fill="#e8a2b4"/>
+      <path d="M40 18 C60 22 76 40 82 70 L92 200 L68 204 L58 110 L54 290 L20 290 C40 200 46 90 40 18z" fill="#cf8599"/>
+      <path d="M-40 18 C-30 50 30 50 40 18 C30 30 -30 30 -40 18z" fill="#b8708a"/>
+      <text x="0" y="150" text-anchor="middle" font-family="'Noto Sans Tifinagh',sans-serif" font-size="40" fill="#0d0c0b">ⵣ</text>
+    </g>
+    <!-- tote bag on floor -->
+    <g transform="translate(560 360)">
+      <path d="M-26 0 q0 -34 26 -34 q26 0 26 34" stroke="#c9bea9" stroke-width="5" fill="none"/>
+      <rect x="-40" y="0" width="80" height="76" rx="4" fill="#e2d6bf"/>
+      <rect x="20" y="0" width="20" height="76" fill="#cbbfa6"/>
+      <text x="-4" y="46" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="13" fill="#2a3e5c">SURF</text>
+    </g>
+  </svg>
+</div></header>
+
+<style is:global>
+.strip{background:var(--ink);color:var(--bg);padding:14px max(5vw,16px)}
+.strip .in{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;font-weight:700}
+.strip span::before{content:"ⵣ";font-family:"Noto Sans Tifinagh";color:var(--red);margin-inline-end:10px}
+</style>
+<div class="strip"><div class="in">
+  <span set:html={d.s1}></span>
+  <span set:html={d.s2}></span>
+  <span set:html={d.s3}></span>
+  <span set:html={d.s4}></span>
+</div></div>
+
+<style is:global>
+#collections .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.card{background:var(--b2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--b3)}
+.card .pic svg{width:62%;height:auto}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px}
+.card p{color:var(--mute);margin:0}
+.dots{display:flex;gap:8px;margin:8px 0 12px}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--b3);outline:1px solid #5c544a}
+.card .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
+</style>
+<section id="collections" class="band"><div class="in">
+  <h2 set:html={d.c0}></h2>
+  <p class="lead" set:html={d.c1}></p>
+  <div class="grid" id="cards">
+    {d.prod.map(([k,n,x])=> (
+      <article class="card"><div class="pic"><svg viewBox="-110 -10 220 320" aria-hidden="true" set:html={SH[k](HEX[COLS[k][0]])}></svg></div>
+      <div class="body"><h3>{n}</h3><p>{x}</p>
+      <div class="dots">{COLS[k].map(c=> <i style={`background:${HEX[c]}`} title={d.col[c]}></i>)}</div>
+      <a class="btn" href="#commande" data-p={k}>{d.n5}</a></div></article>))}
+  </div>
+</div></section>
+
+<style is:global>
+#imi{background:linear-gradient(180deg,#e8452c,#f08a3e);color:#1d1410}
+#imi .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#imi .lead{color:#3a2116}
+#imi .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#imi .pr figure{margin:0;background:#1d1410;border-radius:16px;padding:16px;text-align:center;color:var(--ink);font-weight:700}
+#imi .pr svg{width:100%;height:auto;margin-bottom:8px}
+#imi .btn{border-color:#1d1410;color:#1d1410;margin-top:8px}
+@media(max-width:760px){#imi .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="imi" class="band"><div class="in">
+  <div>
+    <h2 set:html={d.i0}></h2>
+    <p class="lead" set:html={d.i1}></p>
+    <a class="btn wa-link" href={wa(d.imi)} set:html={d.i2}></a>
+  </div>
+  <div class="pr">
+    <figure>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="c1"><circle cx="60" cy="60" r="52"/></clipPath></defs><g clip-path="url(#c1)"><rect width="120" height="120" fill="url(#sky)"/><rect y="74" width="120" height="50" fill="#2a3e5c"/><circle cx="60" cy="74" r="20" fill="#ffd27a"/><rect y="74" width="120" height="50" fill="#2a3e5c" opacity=".85"/><path d="M80 76 q4 -34 -2 -56" stroke="#1d1410" stroke-width="4" fill="none"/><path d="M78 22 q-22 -6 -34 8 q16 -4 34 -8z M78 22 q20 -12 34 0 q-18 -2 -34 0z M78 22 q-8 18 -26 24 q10 -14 26 -24z M78 22 q14 10 22 28 q-14 -12 -22 -28z" fill="#1d1410"/></g></svg>
+      <span set:html={d.i3}></span>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#f3ead8"/><path d="M60 22 c-4 0 -6 4 -6 6 h12 c0 -2 -2 -6 -6 -6z" fill="#8a3a1c"/><path d="M58 28 L28 72 h64 z" fill="#c2552c"/><path d="M60 28 L92 72 h-32 z" fill="#a3431f"/><path d="M38 56 h44 M32 64 h56" stroke="#f6b15a" stroke-width="3"/><rect x="20" y="72" width="80" height="10" rx="5" fill="#8a3a1c"/><path d="M26 82 q34 18 68 0" fill="#6b2c15"/></svg>
+      <span set:html={d.i4}></span>
+    </figure>
+  </div>
+</div></section>
+
+<style is:global>
+#custom .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:18px}
+.step b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--bg);font-size:20px;margin-bottom:14px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--mute)}
+</style>
+<section id="custom" class="band"><div class="in">
+  <h2 set:html={d.u0}></h2>
+  <p class="lead" set:html={d.u1}></p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3 set:html={d.u2}></h3><p set:html={d.u3}></p></div>
+    <div class="step"><b>2</b><h3 set:html={d.u4}></h3><p set:html={d.u5}></p></div>
+    <div class="step"><b>3</b><h3 set:html={d.u6}></h3><p set:html={d.u7}></p></div>
+  </div>
+</div></section>
+
+<style is:global>
+#gros{background:var(--b2)}
+#gros .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#gros ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+#gros li{background:var(--b3);border-radius:14px;padding:16px 18px;font-weight:700}
+#gros li span{display:block;color:var(--mute);font-weight:500;font-size:15px}
+@media(max-width:760px){#gros .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="gros" class="band"><div class="in">
+  <div>
+    <h2 set:html={d.g0}></h2>
+    <p class="lead" set:html={d.g1}></p>
+    <a class="btn cr wa-link" href={wa(d.gros)} set:html={d.g2}></a>
+  </div>
+  <ul>
+    <li set:html={d.g3}></li>
+    <li set:html={d.g4}></li>
+    <li set:html={d.g5}></li>
+  </ul>
+</div></section>
+
+<style is:global>
+#commande .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+form{background:var(--b2);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+label.w{grid-column:1/-1}
+select,input,textarea{font:16px Archivo,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);border:1px solid #4a443c;border-radius:12px;min-height:48px;padding:10px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.prev{grid-column:1/-1;background:var(--bg);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:15px;white-space:pre-wrap}
+form .btn{grid-column:1/-1;justify-content:center}
+.ph{font-size:15px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){#commande .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="commande" class="band"><div class="in">
+  <div>
+    <h2 set:html={d.o0}></h2>
+    <p class="lead" set:html={d.o1}></p>
+    <p class="ph" set:html={d.o2}></p>
+    <p style="font-size:26px;font-weight:900" dir="ltr">+212 6 22 10 29 77</p>
+  </div>
+  <form id="f">
+    <label class="w"><span set:html={d.f1}></span><select id="p"></select></label>
+    <label><span set:html={d.f2}></span><select id="c"></select></label>
+    <label><span set:html={d.f3}></span><select id="s"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+    <label><span set:html={d.f4}></span><input id="q" type="number" min="1" value="1" inputmode="numeric"></label>
+    <label><span set:html={d.f5}></span><select id="d"></select></label>
+    <label class="w"><span set:html={d.f6}></span><input id="n" autocomplete="name"></label>
+    <label class="w"><span set:html={d.f7}></span><textarea id="r"></textarea></label>
+    <div class="prev" id="pv" aria-live="polite"></div>
+    <button class="btn wa" type="submit" set:html={d.f8}></button>
+  </form>
+</div></section>
+
+<style is:global>
+#nom{text-align:center}
+#nom .big{font-family:"Noto Sans Tifinagh",sans-serif;font-size:clamp(56px,11vw,120px);line-height:1;color:var(--red);margin-bottom:12px}
+#nom p{margin-inline:auto}
+</style>
+<section id="nom" class="band"><div class="in">
+  <div class="big">ⵜⵍⵎⵉ</div>
+  <h2 set:html={d.m0}></h2>
+  <p class="lead" set:html={d.m1}></p>
+</div></section>
+
+<style is:global>
+footer{background:var(--ink);color:var(--bg)}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+footer h3{font-size:18px;margin-bottom:8px}
+footer p{margin:0 0 6px}
+footer a{font-weight:700}
+footer .end{grid-column:1/-1;border-top:1px solid #cbbfa6;padding-top:16px;font-size:14px}
+</style>
+<footer class="band"><div class="in">
+  <div><h3>TellMe <span class="tf">ⵜⵍⵎⵉ</span></h3><p set:html={d.z1}></p></div>
+  <div><h3 set:html={d.z2}></h3><p set:html={d.z3}></p><p><a href="https://www.google.com/maps/search/?api=1&query=Hay+Tafrat+Aourir+Agadir" set:html={d.z4}></a></p></div>
+  <div><h3>WhatsApp</h3><p dir="ltr" style="text-align:start">+212 6 22 10 29 77</p><p><a class="wa-link" href={wa(d.hello)} set:html={d.z5}></a></p></div>
+  <div class="end">© {new Date().getFullYear()} TellMe · Aourir, Maroc</div>
+</div></footer>
+
+
+<script is:inline define:vars={{ client }}>
+{
+const {prod,col,des,msg,COLS,WA}=client;
+const $=i=>document.getElementById(i);
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+$('p').innerHTML=prod.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('d').innerHTML=des.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+function fillC(){const k=$('p').value;$('c').innerHTML=COLS[k].map(c=>`<option value="${c}">${col[c]}</option>`).join('');$('s').disabled=k==='tote'}
+const sel=e=>e.options[e.selectedIndex]?.text||'';
+function order(){
+  const m=msg,s=m.sep,L=[m.hi,
+  `• ${m.p}${s}${sel($('p'))}`,`• ${m.c}${s}${sel($('c'))}`,
+  `• ${m.s}${s}${$('p').value==='tote'?'—':$('s').value}`,
+  `• ${m.q}${s}${Math.max(1,parseInt($('q').value)||1)}`,`• ${m.d}${s}${sel($('d'))}`];
+  const n=$('n').value.trim(),r=$('r').value.trim();
+  if(n)L.push(`• ${m.n}${s}${n}`);if(r)L.push(`• ${m.r}${s}${r}`);
+  return L.join('\n');
+}
+const prev=()=>{$('pv').textContent=order()};
+fillC();prev();
+$('p').addEventListener('change',()=>{fillC();prev()});
+$('f').addEventListener('input',prev);$('f').addEventListener('change',prev);
+$('cards').addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('p').value=a.dataset.p;fillC();prev()}});
+$('f').addEventListener('submit',e=>{e.preventDefault();window.open(wa(order()),'_blank','noopener')});
+}
+</script>

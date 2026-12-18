@@ -1,0 +1,26 @@
+{
+  "name": "tellme-website",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AwrgaRachid/tellme-website.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/AwrgaRachid/tellme-website/issues"
+  },
+  "homepage": "https://github.com/AwrgaRachid/tellme-website#readme",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^5.18.2"
+  },
+  "type": "module"
+}

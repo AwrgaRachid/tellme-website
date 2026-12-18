@@ -1,0 +1,63 @@
+---
+import { SEO, PATH, WA } from '../i18n.js';
+const { lang } = Astro.props;
+const seo = SEO[lang];
+const site = Astro.site;
+const canonical = new URL(PATH[lang], site).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ClothingStore',
+  name: 'TellMe',
+  alternateName: 'ⵜⵍⵎⵉ',
+  description: seo.desc,
+  url: new URL('/', site).href,
+  telephone: '+' + WA,
+  address: { '@type': 'PostalAddress', streetAddress: 'Hay Tafrat', addressLocality: 'Aourir', addressRegion: 'Agadir', addressCountry: 'MA' },
+};
+---
+<!DOCTYPE html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{seo.title}</title>
+<meta name="description" content={seo.desc}>
+<link rel="canonical" href={canonical}>
+{Object.entries(PATH).map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p, site).href}>)}
+<link rel="alternate" hreflang="x-default" href={new URL('/', site).href}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={seo.title}>
+<meta property="og:description" content={seo.desc}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={lang === 'fr' ? 'fr_MA' : lang === 'ar' ? 'ar_MA' : 'en_US'}>
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+Arabic:wght@500;700;900&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+<style is:global>
+:root{color-scheme:dark;--bg:#0d0c0b;--b2:#181614;--b3:#24211e;--ink:#f3ead8;--mute:#b9ae9b;--red:#e8452c;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"Noto Sans Arabic",Archivo,system-ui,sans-serif}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:900}
+h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:14px}
+p{margin:0 0 12px;max-width:62ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);font-size:16px;cursor:pointer}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#06210f}
+.btn.cr{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tf{font-family:"Noto Sans Tifinagh",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<slot />
+</body>
+</html>
