@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tellme-website.vercel.app/sitemap-index.xml
+Sitemap: https://tellme-website.awrga12electricite.workers.dev/sitemap-index.xml
