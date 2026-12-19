@@ -1,5 +1,5 @@
 ---
-import { T, PATH, WA, TOTES, TOTE_ITEMS, TEES, TEE_ITEMS, HOODS, HOOD_ITEMS, SETS, SET_ITEMS } from '../i18n.js';
+import { T, PATH, WA, TOTES, TOTE_ITEMS, TEES, TEE_ITEMS, HOODS, HOOD_ITEMS, SETS, SET_ITEMS, EXTRA } from '../i18n.js';
 import { HEX, COLS, SH } from '../shapes.js';
 const { lang } = Astro.props;
 const d = T[lang];
@@ -8,6 +8,8 @@ const tt = TOTES[lang];
 const te = TEES[lang];
 const ho = HOODS[lang];
 const se = SETS[lang];
+const x = EXTRA[lang];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 const RAIL = [...TEE_ITEMS, ...HOOD_ITEMS, ...SET_ITEMS, ...TOTE_ITEMS].map(t => ({ img: t.img, name: t.name }));
 const client = { prod: d.prod, col: d.col, des: d.des, msg: d.msg, COLS, WA, size: lang };
 ---
@@ -24,7 +26,7 @@ nav ul a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--b3);border-radius:999px;overflow:hidden;margin-inline-start:auto}
 .lang a{display:grid;place-items:center;text-decoration:none;background:none;border:0;color:var(--mute);font:600 14px Archivo,"Noto Sans Arabic",sans-serif;min-width:44px;min-height:40px;cursor:pointer}
 .lang a[aria-current=page]{background:var(--gold);color:#0b0b0b}
-@media(max-width:860px){nav ul{display:none}}
+@media(max-width:860px){nav .in{flex-wrap:wrap;row-gap:4px}nav ul{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;padding:4px 0 6px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul li{flex:none}nav ul a{display:block;padding:6px 0}}
 </style>
 <nav><div class="in">
   <a class="logo" href={PATH[lang]} aria-label="TellMe">
@@ -40,6 +42,7 @@ nav ul a:hover{color:var(--ink)}
     <li><a href="#imi" set:html={d.n2}></a></li>
     <li><a href="#custom" set:html={d.n3}></a></li>
     <li><a href="#gros" set:html={d.n4}></a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="#commande" set:html={d.n5}></a></li>
   </ul>
   <div class="lang" role="group" aria-label="Language">
@@ -129,6 +132,21 @@ nav ul a:hover{color:var(--ink)}
 </div></section>
 
 <style is:global>
+#qual{border-block:1px solid var(--b3)}
+#qual .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px}
+#qual .fig{border-top:2px solid var(--gold);padding-top:16px}
+#qual .fig b{display:block;font-size:clamp(48px,6vw,72px);line-height:1;color:var(--gold);font-weight:900}
+#qual .fig b small{font-size:.32em;margin-inline-start:6px;letter-spacing:.02em}
+#qual .fig p{color:var(--mute);margin-top:10px}
+</style>
+<section id="qual" class="band"><div class="in">
+  <h2>{x.qt}</h2>
+  <p class="lead">{x.ql}</p>
+  <div class="figs">
+    {x.q.map(([n, u, t]) => <div class="fig"><b>{n}<small>{u}</small></b><p>{t}</p></div>)}
+  </div>
+</div></section>
+<style is:global>
 .spec{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .spec span{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 #tees .row,#hoods .row,#sets .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:26px}
@@ -212,7 +230,8 @@ nav ul a:hover{color:var(--ink)}
 #imi .lead{color:#2a2108}
 #imi .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #imi .pr figure{margin:0;background:#1d1410;border-radius:16px;padding:16px;text-align:center;color:var(--ink);font-weight:700}
-#imi .pr svg{width:100%;height:auto;margin-bottom:8px}
+#imi .pr img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block}
+#imi .pr figure{padding:10px}
 #imi .btn{border-color:#1d1410;color:#1d1410;margin-top:8px}
 @media(max-width:760px){#imi .in{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -224,11 +243,11 @@ nav ul a:hover{color:var(--ink)}
   </div>
   <div class="pr">
     <figure>
-      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="c1"><circle cx="60" cy="60" r="52"/></clipPath></defs><g clip-path="url(#c1)"><rect width="120" height="120" fill="url(#sky)"/><rect y="74" width="120" height="50" fill="#2a3e5c"/><circle cx="60" cy="74" r="20" fill="#ffd27a"/><rect y="74" width="120" height="50" fill="#2a3e5c" opacity=".85"/><path d="M80 76 q4 -34 -2 -56" stroke="#1d1410" stroke-width="4" fill="none"/><path d="M78 22 q-22 -6 -34 8 q16 -4 34 -8z M78 22 q20 -12 34 0 q-18 -2 -34 0z M78 22 q-8 18 -26 24 q10 -14 26 -24z M78 22 q14 10 22 28 q-14 -12 -22 -28z" fill="#1d1410"/></g></svg>
+      <img src="/img/tee-imi-white.webp" alt="" width="576" height="1024" loading="lazy">
       <span set:html={d.i3}></span>
     </figure>
     <figure>
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="#f3ead8"/><path d="M60 22 c-4 0 -6 4 -6 6 h12 c0 -2 -2 -6 -6 -6z" fill="#8a3a1c"/><path d="M58 28 L28 72 h64 z" fill="#c2552c"/><path d="M60 28 L92 72 h-32 z" fill="#a3431f"/><path d="M38 56 h44 M32 64 h56" stroke="#f6b15a" stroke-width="3"/><rect x="20" y="72" width="80" height="10" rx="5" fill="#8a3a1c"/><path d="M26 82 q34 18 68 0" fill="#6b2c15"/></svg>
+      <img src="/img/tote-tajine.webp" alt="" width="960" height="1200" loading="lazy">
       <span set:html={d.i4}></span>
     </figure>
   </div>
@@ -305,6 +324,22 @@ form .btn{grid-column:1/-1;justify-content:center}
 </div></section>
 
 <style is:global>
+#faq .list{margin-top:24px;display:grid;gap:12px;max-width:860px}
+#faq details{background:var(--b2);border-radius:14px;padding:0 20px}
+#faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+#faq details[open] summary::after{content:"−"}
+#faq details p{color:var(--mute);margin:0 0 18px}
+</style>
+<section id="faq" class="band"><div class="in">
+  <h2>{x.ft}</h2>
+  <div class="list">
+    {x.faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+  </div>
+</div></section>
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)}></script>
+<style is:global>
 #nom{text-align:center}
 #nom .big{font-family:"Noto Sans Tifinagh",sans-serif;font-size:clamp(56px,11vw,120px);line-height:1;color:var(--red);margin-bottom:12px}
 #nom p{margin-inline:auto}
@@ -332,6 +367,12 @@ footer .end{grid-column:1/-1;border-top:1px solid #2a2620;color:var(--mute);padd
 </div></footer>
 
 
+<style is:global>
+.fab{position:fixed;inset-inline-end:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#06210f;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.fab:hover{transform:scale(1.06)}
+.fab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+<a class="fab" href={wa(d.hello)} target="_blank" rel="noopener" aria-label={x.fab} title={x.fab}><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
 <script is:inline define:vars={{ client }}>
 {
 const {prod,col,des,msg,COLS,WA}=client;
