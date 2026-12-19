@@ -22,12 +22,12 @@ nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
 nav ul a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--b3);border-radius:999px;overflow:hidden;margin-inline-start:auto}
 .lang a{display:grid;place-items:center;text-decoration:none;background:none;border:0;color:var(--mute);font:600 14px Archivo,"Noto Sans Arabic",sans-serif;min-width:44px;min-height:40px;cursor:pointer}
-.lang a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.lang a[aria-current=page]{background:var(--gold);color:#0b0b0b}
 @media(max-width:860px){nav ul{display:none}}
 </style>
 <nav><div class="in">
   <a class="logo" href={PATH[lang]} aria-label="TellMe">
-    <img src="/img/logo-mark.png" alt="" width="34" height="39">
+    <img src="/img/logo-mark.svg" alt="" width="34" height="39">
     <span>TellMe<small class="tf">ⵜⵍⵎⵉ</small></span>
   </a>
   <ul>
@@ -69,9 +69,9 @@ nav ul a:hover{color:var(--ink)}
 </div></header>
 
 <style is:global>
-.strip{background:var(--ink);color:var(--bg);padding:14px max(5vw,16px)}
+.strip{background:var(--gold);color:#0b0b0b;padding:14px max(5vw,16px)}
 .strip .in{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;font-weight:700}
-.strip span::before{content:"ⵣ";font-family:"Noto Sans Tifinagh";color:var(--red);margin-inline-end:10px}
+.strip span::before{content:"ⵣ";font-family:"Noto Sans Tifinagh";color:#0b0b0b;margin-inline-end:10px}
 </style>
 <div class="strip"><div class="in">
   <span set:html={d.s1}></span>
@@ -150,14 +150,14 @@ nav ul a:hover{color:var(--ink)}
   </div>
 </div></section>
 <style is:global>
-#totes{background:#f3ead8;color:#1d1410}
-#totes .lead{color:#5a4a3a}
+#totes{background:var(--b2);color:var(--ink)}
+#totes .lead{color:var(--mute)}
 #totes .hero-img{width:100%;height:auto;border-radius:20px;display:block;margin:26px 0 22px;aspect-ratio:16/9;object-fit:cover}
 #totes .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
-#totes figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#totes figure{margin:0;background:var(--b3);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 #totes figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
 #totes figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;font-weight:700;flex:1}
-#totes figcaption a{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px;border-color:#1d1410;color:#1d1410}
+#totes figcaption a{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
 #totes .life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;margin-top:22px}
 #totes .life img{width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:16px;display:block}
 #totes .life p{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.1;max-width:none}
@@ -176,14 +176,14 @@ nav ul a:hover{color:var(--ink)}
   </div>
   <div class="life">
     <img src="/img/life-palms.webp" alt={TOTE_ITEMS[0].name} loading="lazy" width="960" height="1195">
-    <p>{tt.life}<br><span style="color:#e8452c">Small Village, Big Waves, Good Vibes</span></p>
+    <p>{tt.life}<br><span style="color:#d4ae55">Small Village, Big Waves, Good Vibes</span></p>
   </div>
 </div></section>
 
 <style is:global>
-#imi{background:linear-gradient(180deg,#e8452c,#f08a3e);color:#1d1410}
+#imi{background:linear-gradient(180deg,#e2c272,#b8913a);color:#0b0b0b}
 #imi .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-#imi .lead{color:#3a2116}
+#imi .lead{color:#2a2108}
 #imi .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #imi .pr figure{margin:0;background:#1d1410;border-radius:16px;padding:16px;text-align:center;color:var(--ink);font-weight:700}
 #imi .pr svg{width:100%;height:auto;margin-bottom:8px}
@@ -290,15 +290,16 @@ form .btn{grid-column:1/-1;justify-content:center}
 </div></section>
 
 <style is:global>
-footer{background:var(--ink);color:var(--bg)}
+footer{background:#070707;color:var(--ink);border-top:2px solid var(--gold)}
+footer a{color:var(--gold)}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
 footer h3{font-size:18px;margin-bottom:8px}
 footer p{margin:0 0 6px}
 footer a{font-weight:700}
-footer .end{grid-column:1/-1;border-top:1px solid #cbbfa6;padding-top:16px;font-size:14px}
+footer .end{grid-column:1/-1;border-top:1px solid #2a2620;color:var(--mute);padding-top:16px;font-size:14px}
 </style>
 <footer class="band"><div class="in">
-  <div><img src="/img/logo-full.png" alt="TellMe ⵜⵍⵎⵉ" width="720" height="719" style="width:150px;height:auto;filter:invert(1) brightness(.12);margin-bottom:10px"><p set:html={d.z1}></p></div>
+  <div><img src="/img/logo-full.svg" alt="TellMe ⵜⵍⵎⵉ" width="160" height="160" style="width:150px;height:auto;margin-bottom:10px"><p set:html={d.z1}></p></div>
   <div><h3 set:html={d.z2}></h3><p set:html={d.z3}></p><p><a href="https://www.google.com/maps/search/?api=1&query=Hay+Tafrat+Aourir+Agadir" set:html={d.z4}></a></p></div>
   <div><h3>WhatsApp</h3><p dir="ltr" style="text-align:start">+212 6 22 10 29 77</p><p><a class="wa-link" href={wa(d.hello)} set:html={d.z5}></a></p></div>
   <div class="end">© {new Date().getFullYear()} TellMe · Aourir, Maroc</div>
