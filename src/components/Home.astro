@@ -147,7 +147,7 @@ nav ul a:hover{color:var(--ink)}
   <p class="lead" set:html={d.c1}></p>
   <div class="grid" id="cards">
     {d.prod.map(([k,n,x])=> (
-      <article class="card"><div class="pic">{k==='tote' ? <img src="/img/tote-palms.webp" alt={n} loading="lazy" width="960" height="1200"> : <svg viewBox="-110 -10 220 320" aria-hidden="true" set:html={SH[k](HEX[COLS[k][0]])}></svg>}</div>
+      <article class="card"><div class="pic">{k==='tote' ? <img src="/img/card-tote.webp" alt={n} loading="lazy" width="1200" height="900"> : <svg viewBox="-110 -10 220 320" aria-hidden="true" set:html={SH[k](HEX[COLS[k][0]])}></svg>}</div>
       <div class="body"><h3>{n}</h3><p>{x}</p>
       <div class="dots">{COLS[k].map(c=> <i style={`background:${HEX[c]}`} title={d.col[c]}></i>)}</div>
       <a class="btn" href="#commande" data-p={k}>{d.n5}</a></div></article>))}
