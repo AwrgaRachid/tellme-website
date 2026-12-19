@@ -1,5 +1,5 @@
 ---
-import { T, PATH, WA, TOTES, TOTE_ITEMS, TEES, TEE_ITEMS, HOODS, HOOD_ITEMS } from '../i18n.js';
+import { T, PATH, WA, TOTES, TOTE_ITEMS, TEES, TEE_ITEMS, HOODS, HOOD_ITEMS, SETS, SET_ITEMS } from '../i18n.js';
 import { HEX, COLS, SH } from '../shapes.js';
 const { lang } = Astro.props;
 const d = T[lang];
@@ -7,6 +7,7 @@ const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const tt = TOTES[lang];
 const te = TEES[lang];
 const ho = HOODS[lang];
+const se = SETS[lang];
 const client = { prod: d.prod, col: d.col, des: d.des, msg: d.msg, COLS, WA, size: lang };
 ---
 
@@ -33,6 +34,7 @@ nav ul a:hover{color:var(--ink)}
     <li><a href="#collections" set:html={d.n1}></a></li>
     <li><a href="#tees">T-shirts</a></li>
     <li><a href="#hoods">Hoodies</a></li>
+    <li><a href="#sets">Ensembles</a></li>
     <li><a href="#totes">Tote bags</a></li>
     <li><a href="#imi" set:html={d.n2}></a></li>
     <li><a href="#custom" set:html={d.n3}></a></li>
@@ -152,7 +154,7 @@ nav ul a:hover{color:var(--ink)}
   <p class="lead" set:html={d.c1}></p>
   <div class="grid" id="cards">
     {d.prod.map(([k,n,x])=> (
-      <article class="card"><div class="pic">{k==='hood' ? <img src="/img/hood-butterfly-burgundy.webp" alt={n} loading="lazy" width="768" height="1024" style="object-position:50% 45%"> : k==='tee' ? <img src="/img/tee-imi-white.webp" alt={n} loading="lazy" width="576" height="1024" style="object-position:50% 40%"> : k==='tote' ? <img src="/img/totes-trio.webp" alt={n} loading="lazy" width="1024" height="576"> : <svg viewBox="-110 -10 220 320" aria-hidden="true" set:html={SH[k](HEX[COLS[k][0]])}></svg>}</div>
+      <article class="card"><div class="pic">{k==='set' ? <img src="/img/set-goodvibes-pink-beach.webp" alt={n} loading="lazy" width="768" height="1024" style="object-position:50% 30%"> : k==='hood' ? <img src="/img/hood-butterfly-burgundy.webp" alt={n} loading="lazy" width="768" height="1024" style="object-position:50% 45%"> : k==='tee' ? <img src="/img/tee-imi-white.webp" alt={n} loading="lazy" width="576" height="1024" style="object-position:50% 40%"> : k==='tote' ? <img src="/img/totes-trio.webp" alt={n} loading="lazy" width="1024" height="576"> : <svg viewBox="-110 -10 220 320" aria-hidden="true" set:html={SH[k](HEX[COLS[k][0]])}></svg>}</div>
       <div class="body"><h3>{n}</h3><p>{x}</p>
       <div class="dots">{COLS[k].map(c=> <i style={`background:${HEX[c]}`} title={d.col[c]}></i>)}</div>
       <a class="btn" href="#commande" data-p={k}>{d.n5}</a></div></article>))}
@@ -160,12 +162,12 @@ nav ul a:hover{color:var(--ink)}
 </div></section>
 
 <style is:global>
-#tees .row,#hoods .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:26px}
-#tees figure,#hoods figure{margin:0;background:var(--b2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-#tees figure img,#hoods figure img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}
-#tees figcaption,#hoods figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;font-weight:700;flex:1}
-#tees figcaption span,#hoods figcaption span{color:var(--mute);font-weight:500}
-#tees figcaption a,#hoods figcaption a{margin-top:10px;align-self:flex-start;min-height:44px;font-size:15px}
+#tees .row,#hoods .row,#sets .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:26px}
+#tees figure,#hoods figure,#sets figure{margin:0;background:var(--b2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#tees figure img,#hoods figure img,#sets figure img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}
+#tees figcaption,#hoods figcaption,#sets figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;font-weight:700;flex:1}
+#tees figcaption span,#hoods figcaption span,#sets figcaption span{color:var(--mute);font-weight:500}
+#tees figcaption a,#hoods figcaption a,#sets figcaption a{margin-top:10px;align-self:flex-start;min-height:44px;font-size:15px}
 </style>
 <section id="tees" class="band"><div class="in">
   <h2>{te.t}</h2>
@@ -187,6 +189,18 @@ nav ul a:hover{color:var(--ink)}
       <figure>
         <img src={t.img} alt={`${t.name} · ${t.col[lang]}`} loading="lazy" width="768" height="1024">
         <figcaption>{t.name}<span>{t.col[lang]}</span><a class="btn" href={wa(`${ho.hi} « ${t.name} » (${t.col[lang]}).`)} target="_blank" rel="noopener">{ho.ask}</a></figcaption>
+      </figure>))}
+  </div>
+</div></section>
+<style is:global>#sets figure img{aspect-ratio:3/4}</style>
+<section id="sets" class="band"><div class="in">
+  <h2>{se.t}</h2>
+  <p class="lead">{se.l}</p>
+  <div class="row">
+    {SET_ITEMS.map(t => (
+      <figure>
+        <img src={t.img} alt={`${t.name} · ${t.col[lang]}`} loading="lazy" width={t.w} height={t.h}>
+        <figcaption>{t.name}<span>{t.col[lang]}</span><a class="btn" href={wa(`${se.hi} « ${t.name} » (${t.col[lang]}).`)} target="_blank" rel="noopener">{se.ask}</a></figcaption>
       </figure>))}
   </div>
 </div></section>
