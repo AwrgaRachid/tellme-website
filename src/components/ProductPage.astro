@@ -1,0 +1,108 @@
+---
+import Base from '../layouts/Base.astro';
+import { UI, ROOT, WA } from '../data/ui.js';
+import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, fmt, tierLabel, img } from '../data/catalog.js';
+const { lang, p } = Astro.props;
+const t = UI[lang], pp = t.pp;
+const home = ROOT[lang];
+const T = TYPES[p.type], tiers = TIERS[p.type];
+const desc = p.d[lang];
+const photoColors = [...new Set(p.images.map((x) => x[1]))];
+const colors = [...photoColors, ...T.colors.filter((c) => !photoColors.includes(c))];
+const related = [...PRODUCTS.filter((x) => x.type === p.type && x.id !== p.id), ...PRODUCTS.filter((x) => x.type !== p.type)].slice(0, 4);
+const site = Astro.site;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Product', name: `${p.name} — ${TYPE_NAME[lang][p.type]}`, description: desc,
+  image: p.images.map(([f]) => new URL(img(f), site).href), brand: { '@type': 'Brand', name: 'TELLME' }, category: COLLECTION[lang][p.type],
+  material: T.spec[lang].join(', '),
+  ...(tiers ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'MAD', lowPrice: tiers[tiers.length - 1][1], highPrice: tiers[0][1], offerCount: tiers.length, url: new URL(`${home}p/${p.id}/`, site).href } } : {}),
+};
+const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, tn: TYPE_NAME[lang][p.type], cn: COLOR_NAME[lang], pp, onreq: t.bag.onreq, shot: Object.fromEntries(p.images.map(([f, c]) => [c, img(f)])), first: img(p.images[0][0]) };
+---
+<Base lang={lang} path={`p/${p.id}/`} title={`${p.name} — ${TYPE_NAME[lang][p.type]} | TELLME`} desc={`${desc} ${T.spec[lang].join(' · ')}.`} ld={ld} image={img(p.images[0][0])}>
+<style is:global>
+.crumb{font-size:13px;color:var(--stone);margin-bottom:22px}
+.crumb a{text-decoration:none}
+.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.pd .g{display:grid;gap:12px}
+.pd .g .main{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
+.pd .thumbs{display:flex;gap:10px}
+.pd .thumbs button{width:84px;aspect-ratio:3/4;padding:0;border:1px solid transparent;background:var(--soft);cursor:pointer}
+.pd .thumbs button[aria-current=true]{border-color:var(--black)}
+.pd .thumbs img{width:100%;height:100%;object-fit:cover}
+.pd .info{position:sticky;top:96px;display:grid;gap:22px}
+.pd h1{font-family:var(--serif);font-size:clamp(38px,4.4vw,60px);font-weight:500}
+.pd .price{font-size:22px;font-weight:600}
+.pd .price small{display:block;font-size:14px;color:var(--stone);font-weight:500;margin-top:2px}
+.opt>span{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+[dir=rtl] .opt>span{letter-spacing:0;font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:40px;height:40px;border-radius:50%;border:1px solid #c9c1b4;cursor:pointer;outline-offset:3px}
+.sw button[aria-pressed=true]{outline:1.5px solid var(--black)}
+.szs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.szs button{min-height:46px;border:1px solid var(--line);background:#fff;font:600 14px var(--sans);cursor:pointer}
+.szs button[aria-pressed=true]{background:var(--black);color:var(--off);border-color:var(--black)}
+.qty{display:inline-flex;border:1px solid var(--line);background:#fff}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty input{width:64px;border:0;text-align:center;min-height:46px}
+.pd .acts{display:grid;gap:10px}
+.pd details{border-top:1px solid var(--line);padding-top:14px}
+.pd summary{cursor:pointer;font-weight:600}
+.pd ul.spec{margin:10px 0 0;padding-inline-start:18px;color:var(--stone)}
+.pd table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.pd td{padding:8px 0;border-top:1px solid var(--line)}.pd td:last-child{text-align:end;font-weight:600}
+.pd tr.on td{background:var(--sand)}
+.note{font-size:14px;color:var(--stone)}
+@media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}.pd .info{position:static}.szs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-top:28px"><div class="in">
+  <nav class="crumb" aria-label="breadcrumb"><a href={home}>{pp.home}</a> / <a href={home + '#shop'}>{COLLECTION[lang][p.type]}</a> / {p.name}</nav>
+  <div class="pd">
+    <div class="g">
+      <img class="main" id="main" src={img(p.images[0][0])} alt={`${p.name} — ${TYPE_NAME[lang][p.type]}`} width="768" height="1024" fetchpriority="high">
+      {p.images.length > 1 && <div class="thumbs">{p.images.map(([f], i) => <button aria-current={i === 0 ? 'true' : 'false'} data-src={img(f)} aria-label={`${pp.photo} ${i + 1}`}><img src={img(f)} alt="" width="200" height="266" loading="lazy"></button>)}</div>}
+    </div>
+    <div class="info">
+      <div><p class="kicker">{TYPE_NAME[lang][p.type]} · TELLME</p><h1>{p.name}</h1></div>
+      <div class="price" id="price">{tiers ? fmt(tiers[0][1]) : t.coll.onreq}{tiers && <small>{t.coll.from} {fmt(tiers[tiers.length - 1][1])} · {tierLabel(tiers, tiers.length - 1)} {t.calc.pieces}</small>}</div>
+      <p style="margin:0">{desc}</p>
+      <div class="opt"><span>{t.calc.color} · <em id="cname" style="font-style:normal;color:var(--stone)">{COLOR_NAME[lang][colors[0]]}</em></span>
+        <div class="sw" role="group">{colors.map((c, i) => <button aria-pressed={i === 0 ? 'true' : 'false'} data-c={c} style={`background:${COLORS[c]}`} aria-label={COLOR_NAME[lang][c]}></button>)}</div>
+        {colors.length > photoColors.length && <p class="note" style="margin-top:8px">{pp.custom}</p>}</div>
+      {T.sizes && <div class="opt"><span>{pp.size}</span><div class="szs" role="group">{SIZES.map((s) => <button aria-pressed={s === 'M' ? 'true' : 'false'} data-s={s}>{s}</button>)}</div>
+        <details style="border:0;padding-top:10px"><summary>{pp.guide}</summary><p class="note" style="margin-top:8px">{pp.guideT}</p></details></div>}
+      <div class="opt"><span>{pp.qty}</span><div class="qty"><button type="button" id="qm" aria-label="−">−</button><input id="qv" type="number" min="1" value="1" inputmode="numeric" aria-label={pp.qty}><button type="button" id="qp" aria-label="+">+</button></div></div>
+      <div class="acts"><button class="btn" id="add">{t.feat.add}</button><a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">{pp.wa}</a></div>
+      <p class="note" style="margin:0">{pp.ship}</p>
+      <details open><summary>{pp.fabric}</summary><ul class="spec">{T.spec[lang].map((s) => <li>{s}</li>)}</ul></details>
+      {tiers && <details open><summary>{pp.tiers}</summary><table><tbody>{tiers.map((r, i) => <tr data-i={i}><td>{tierLabel(tiers, i)} {t.calc.pieces}</td><td>{fmt(r[1])}</td></tr>)}</tbody></table></details>}
+    </div>
+  </div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="in">
+  <h2 class="display" style="font-size:clamp(30px,3.6vw,44px);margin-bottom:28px">{pp.rel}</h2>
+  <div class="grid-p" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+    {related.map((r) => <a class="pc" href={`${home}p/${r.id}/`} style="text-decoration:none;display:grid;gap:10px"><img src={img(r.images[0][0])} alt={r.name} loading="lazy" width="600" height="800" style="aspect-ratio:3/4;object-fit:cover;width:100%;background:var(--soft)"><b style="font-weight:600">{r.name}</b><span style="color:var(--stone);font-size:14px">{TYPE_NAME[lang][r.type]} · {TIERS[r.type] ? fmt(TIERS[r.type][0][1]) : t.coll.onreq}</span></a>)}
+  </div>
+</div></section>
+<script is:inline define:vars={{ data }}>
+{
+const D=data,$=i=>document.getElementById(i),fmt=n=>'\u2066'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' DH\u2069';
+let color=document.querySelector('.sw button')?.dataset.c,size=D.sizes?'M':'',main=$('main');
+const unit=q=>{if(!D.tiers)return null;let p=D.tiers[0][1];for(const[m,v]of D.tiers)if(q>=m)p=v;return p};
+const q=()=>Math.max(1,parseInt($('qv').value)||1);
+function upd(){const n=q(),u=unit(n);
+  document.querySelectorAll('.pd tr').forEach(r=>r.classList.remove('on'));
+  if(D.tiers){let idx=0;D.tiers.forEach((r,i)=>{if(n>=r[0])idx=i});document.querySelector(`.pd tr[data-i="${idx}"]`)?.classList.add('on')}
+  const lines=[D.pp.wa+' — TELLME',`• ${D.name} (${D.tn})`,`• ${D.cn[color]}`+(size?` · ${size}`:''),`• × ${n}`+(u!=null?` · ${fmt(u)}/pc = ${fmt(u*n)}`:` · ${D.onreq}`),location.href];
+  $('wa').href=`https://wa.me/${D.WA}?text=${encodeURIComponent(lines.join('\n'))}`}
+document.querySelector('.sw')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;
+  document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cname').textContent=D.cn[color];if(D.shot[color])main.src=D.shot[color];upd()});
+document.querySelector('.szs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;document.querySelectorAll('.szs button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
+document.querySelector('.thumbs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;main.src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))});
+$('qm').onclick=()=>{$('qv').value=Math.max(1,q()-1);upd()};$('qp').onclick=()=>{$('qv').value=q()+1;upd()};$('qv').addEventListener('input',upd);
+$('add').onclick=()=>window.TMBag&&TMBag.add({id:D.id,type:D.type,name:D.name,color,size,qty:q(),img:D.shot[color]||D.first});
+upd();
+}
+</script>
+</Base>

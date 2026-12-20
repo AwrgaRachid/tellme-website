@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { UI, WA } from '../data/ui.js';
+const { lang } = Astro.props;
+const i = UI[lang].info;
+const parts = [['shipping', i.ship], ['returns', i.ret], ['privacy', i.priv], ['terms', i.terms]];
+---
+<Base lang={lang} path="info/" title={`${i.t} | TELLME`}>
+<section class="band"><div class="in" style="max-width:860px">
+  <p class="kicker">TELLME</p>
+  <h1 class="display" style="font-size:clamp(40px,5vw,64px);margin-bottom:40px">{i.t}</h1>
+  {parts.map(([id, [h, p]]) => <section id={id} style="padding:28px 0;border-top:1px solid var(--line)"><h2 style="font-family:var(--serif);font-size:32px;margin-bottom:12px">{h}</h2><p style="color:var(--stone);max-width:65ch">{p}</p></section>)}
+  <a class="btn wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener" style="margin-top:20px">WhatsApp · <span dir="ltr">+212 6 22 10 29 77</span></a>
+</div></section>
+</Base>

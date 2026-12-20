@@ -1,461 +1,323 @@
 ---
-import { T, PATH, WA, TOTES, TOTE_ITEMS, TEES, TEE_ITEMS, HOODS, HOOD_ITEMS, SETS, SET_ITEMS, EXTRA } from '../i18n.js';
-import { HEX, COLS, SH } from '../shapes.js';
+import { UI, ROOT, WA } from '../data/ui.js';
+import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, SHIPPING, fmt, minPrice, tierLabel, img } from '../data/catalog.js';
 const { lang } = Astro.props;
-const d = T[lang];
-const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const tt = TOTES[lang];
-const te = TEES[lang];
-const ho = HOODS[lang];
-const se = SETS[lang];
-const x = EXTRA[lang];
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: x.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
-const RAIL = [...TEE_ITEMS, ...HOOD_ITEMS, ...SET_ITEMS, ...TOTE_ITEMS].map(t => ({ img: t.img, name: t.name }));
-const client = { lb: { c: x.lbc, p: x.lbp, n: x.lbn, z: x.zoom }, prod: d.prod, col: d.col, des: d.des, msg: d.msg, COLS, WA, size: lang };
+const t = UI[lang];
+const home = ROOT[lang];
+const pp = (p) => `${home}p/${p.id}/`;
+const firstOf = (type) => PRODUCTS.find((p) => p.type === type);
+const cover = { tee: 'tee-taghazout-yellow', hood: 'hood-imi-surf-brown', set: 'set-goodvibes-pink-beach', tote: 'tote-tajine' };
+const priceText = (type) => (TIERS[type] ? `${t.coll.from} ${fmt(minPrice(type))}` : t.coll.onreq);
+const single = (type) => (TIERS[type] ? fmt(TIERS[type][0][1]) : t.coll.onreq);
+const gallery = [['life-palms', 'tall'], ['totes-trio', 'wide'], ['tee-imi-shop', ''], ['set-goodvibes-pink-beach', ''], ['tee-taghazout-black', ''], ['hood-cherry-white', ''], ['hero-shop', 'wide'], ['set-butterfly-black', ''], ['hood-butterfly-burgundy', '']];
+const calcData = {
+  WA, TIERS, SHIPPING, SIZES, c: t.calc, tn: TYPE_NAME[lang], cn: COLOR_NAME[lang],
+  types: Object.fromEntries(Object.entries(TYPES).map(([k, v]) => [k, { colors: v.colors, sizes: v.sizes }])),
+  designs: Object.fromEntries(Object.keys(TYPES).map((k) => [k, PRODUCTS.filter((p) => p.type === k).map((p) => p.name)])),
+  pics: Object.fromEntries(Object.keys(TYPES).map((k) => [k, img(cover[k])])),
+};
 ---
-
-
 <style is:global>
-nav{position:sticky;top:0;z-index:9;background:rgba(13,12,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--b3)}
-nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:21px}
-.logo small{display:block;font-size:11px;color:var(--mute);font-weight:500}
-nav ul{display:flex;gap:16px;list-style:none;margin:0 auto;padding:0}
-nav ul a{white-space:nowrap;font-size:15px}
-nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
-nav ul a:hover{color:var(--ink)}
-.lang{display:flex;border:1px solid var(--b3);border-radius:999px;overflow:hidden;margin-inline-start:auto}
-.lang a{display:grid;place-items:center;text-decoration:none;background:none;border:0;color:var(--mute);font:600 14px Archivo,"Noto Sans Arabic",sans-serif;min-width:44px;min-height:40px;cursor:pointer}
-.lang a[aria-current=page]{background:var(--gold);color:#0b0b0b}
-@media(max-width:1240px){nav .in{flex-wrap:wrap;row-gap:4px}nav ul{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;padding:4px 0 6px;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul li{flex:none}nav ul a{display:block;padding:6px 0}}
-</style>
-<nav><div class="in">
-  <a class="logo" href={PATH[lang]} aria-label="TellMe">
-    <img src="/img/logo-mark.svg" alt="" width="34" height="39">
-    <span>TellMe<small class="tf">ⵜⵍⵎⵉ</small></span>
-  </a>
-  <ul>
-    <li><a href="#collections" set:html={d.n1}></a></li>
-    <li><a href="#tees">T-shirts</a></li>
-    <li><a href="#hoods">Hoodies</a></li>
-    <li><a href="#sets">Ensembles</a></li>
-    <li><a href="#totes">Tote bags</a></li>
-    <li><a href="#imi" set:html={d.n2}></a></li>
-    <li><a href="#custom" set:html={d.n3}></a></li>
-    <li><a href="#gros" set:html={d.n4}></a></li>
-    <li><a href="#faq">FAQ</a></li>
-    <li><a href="#commande" set:html={d.n5}></a></li>
-  </ul>
-  <div class="lang" role="group" aria-label="Language">
-    {['fr','ar','en'].map(l=> <a href={PATH[l]} hreflang={l} aria-current={l===lang?'page':undefined}>{l==='fr'?'FR':l==='ar'?'ع':'EN'}</a>)}
-  </div>
-</div></nav>
-
-<style is:global>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(28px,4vw,56px)}
-.hero h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.02em}
-.hero .tag{color:var(--red);font-weight:700;margin-bottom:14px}
-.hero .lead{margin:18px 0 26px}
-.acts{display:flex;flex-wrap:wrap;gap:12px}
-.rack{width:100%;height:auto;display:block;border-radius:20px;aspect-ratio:16/9;object-fit:cover}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.rack{order:-1}}
-</style>
-<header id="top" class="band"><div class="in hero">
-  <div>
-    <p class="tag" set:html={d.h0}></p>
-    <h1 set:html={d.h1}></h1>
-    <p class="lead" set:html={d.h2}></p>
-    <div class="acts">
-      <a class="btn wa wa-link" href={wa(d.hello)}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span set:html={d.b1}></span></a>
-      <a class="btn" href="#collections" set:html={d.b2}></a>
-    </div>
-  </div>
-  <img class="rack" src="/img/hero-shop.webp" alt="TellMe : T-shirts, hoodies et tote bags imprimés, en boutique" width="1024" height="576" fetchpriority="high">
-</div></header>
-
-<style is:global>
-.strip{background:var(--gold);color:#0b0b0b;padding:14px max(5vw,16px)}
-.strip .in{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;font-weight:700}
-.strip span::before{content:"ⵣ";font-family:"Noto Sans Tifinagh";color:#0b0b0b;margin-inline-end:10px}
-</style>
-<div class="strip"><div class="in">
-  <span set:html={d.s1}></span>
-  <span set:html={d.s2}></span>
-  <span set:html={d.s3}></span>
-  <span set:html={d.s4}></span>
-</div></div>
-<style is:global>
-.rail{overflow:hidden;padding-block:clamp(22px,3vw,36px);background:var(--bg);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.rail .track{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite}
+/* hero */
+.hero{position:relative;min-height:min(92svh,980px);display:grid;color:var(--off);background:var(--black);overflow:hidden}
+.hero .pics{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.hero .pics img{width:100%;height:100%;object-fit:cover;animation:hz 20s ease-in-out infinite alternate}
+.hero .pics img:nth-child(2){animation-delay:-7s}.hero .pics img:nth-child(3){animation-delay:-14s}
+@keyframes hz{to{transform:scale(1.04)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,23,23,.2) 0%,rgba(23,23,23,.05) 30%,rgba(23,23,23,.6) 62%,rgba(23,23,23,.88) 100%)}
+.hero .txt{position:relative;z-index:1;align-self:end;padding:0 max(5vw,18px) clamp(40px,7vw,96px);max-width:1440px;width:100%;margin:0 auto}
+.hero .kicker{color:var(--sand)}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(58px,11vw,168px);line-height:.9;letter-spacing:-.02em;margin-bottom:22px}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:40ch;color:#e7e1d7;margin-bottom:30px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.hero .pics{grid-template-columns:1fr}.hero .pics img:not(:first-child){display:none}.hero{min-height:88svh}}
+/* rail */
+.rail{overflow:hidden;padding-block:18px;background:var(--off);border-bottom:1px solid var(--line)}
+.rail .track{display:flex;gap:12px;width:max-content;animation:slide 70s linear infinite}
 .rail:hover .track{animation-play-state:paused}
-.rail a{flex:none;display:block;width:clamp(150px,18vw,220px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--b2);outline-offset:3px}
-.rail img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.rail a{flex:none;width:clamp(120px,13vw,170px);aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.rail img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .rail a:hover img{transform:scale(1.05)}
 @keyframes slide{to{transform:translateX(-50%)}}
-[dir=rtl] .rail .track{animation-name:slide-rtl}
-@keyframes slide-rtl{to{transform:translateX(50%)}}
-@media (prefers-reduced-motion:reduce){.rail{overflow-x:auto}.rail .track{animation:none}}
+[dir=rtl] .rail .track{animation-name:slide-r}@keyframes slide-r{to{transform:translateX(50%)}}
+/* collections */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.colls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.colls a{position:relative;display:block;text-decoration:none;color:var(--off);overflow:hidden;background:var(--soft)}
+.colls img{width:100%;aspect-ratio:3/4.4;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.colls a:hover img{transform:scale(1.04)}
+.colls .lab{position:absolute;inset:auto 0 0 0;padding:60px 20px 20px;background:linear-gradient(transparent,rgba(23,23,23,.7))}
+.colls .lab b{display:block;font-family:var(--serif);font-size:clamp(28px,2.6vw,38px);font-weight:500}
+.colls .lab span{font-size:13px;letter-spacing:.08em;opacity:.9}
+@media(max-width:900px){.colls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* story */
+.story{background:var(--soft)}
+.story .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.story .ph{position:relative}
+.story .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story .ph .tag{position:absolute;inset-inline-start:-1px;bottom:24px;background:var(--off);padding:10px 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.places{margin:34px 0;display:grid;gap:0}
+.places div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--sand)}
+.places b{font-family:var(--serif);font-size:24px;font-weight:500}
+.places p{margin:0;color:var(--stone)}
+.name{display:flex;gap:22px;align-items:center;padding:24px;background:var(--off)}
+.name .tf{font-size:44px;color:var(--gold);line-height:1}
+.name p{margin:0;color:var(--stone);font-size:15px}
+@media(max-width:860px){.story .in{grid-template-columns:minmax(0,1fr)}.places div{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* products */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;font:600 13px var(--sans);cursor:pointer;color:var(--stone)}
+.chips button[aria-pressed=true]{border-color:var(--black);color:var(--black)}
+.grid-p{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
+.pc{text-decoration:none;display:grid;gap:12px}
+.pc .im{position:relative;overflow:hidden;background:var(--soft);aspect-ratio:3/4}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.pc .im img+img{opacity:0}
+.pc:hover .im img+img{opacity:1}
+.pc:hover .im img:only-child{transform:scale(1.03)}
+.pc .meta{display:grid;gap:4px}
+.pc .meta b{font-weight:600;font-size:15px}
+.pc .meta span{color:var(--stone);font-size:14px}
+.pc .meta .pr{color:var(--black);font-weight:600}
+.dots{display:flex;gap:6px;margin-top:2px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #c9c1b4}
+@media(max-width:980px){.grid-p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* custom */
+.custom{background:var(--black);color:var(--off)}
+.custom .lead{color:#c8c1b6}
+.custom .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:center}
+.custom .steps{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.custom .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid #36332f}
+.custom .steps li span{font-family:var(--serif);font-size:34px;color:var(--sand);line-height:1}
+.custom .steps b{display:block;font-size:17px;margin-bottom:4px}
+.custom .steps p{margin:0;color:#bdb7ae}
+.custom .im{aspect-ratio:4/5;object-fit:cover;width:100%}
+@media(max-width:860px){.custom .in{grid-template-columns:minmax(0,1fr)}}
+/* wholesale */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.tier{background:#fff;border:1px solid var(--line);padding:24px}
+.tier h3{font-family:var(--serif);font-size:30px;margin-bottom:4px}
+.tier small{display:block;color:var(--stone);margin-bottom:16px;min-height:2.6em}
+.tier table{width:100%;border-collapse:collapse;font-size:15px}
+.tier td{padding:9px 0;border-top:1px solid var(--line)}
+.tier td:last-child{text-align:end;font-weight:600}
+.tier tr.w td{background:linear-gradient(90deg,transparent,rgba(216,203,184,.35))}
+.tier tr.on td{color:var(--black);background:var(--sand)}
+.hi{display:inline-flex;gap:10px;align-items:center;margin-top:22px;padding:10px 16px;background:var(--sand);font-weight:600;font-size:14px}
+@media(max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:56px;align-items:start}
+.calc form{background:#fff;border:1px solid var(--line);padding:clamp(18px,3vw,32px);display:grid;gap:16px}
+.calc .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sizes label{gap:4px;font-size:12px;text-align:center}
+.sizes input{text-align:center;padding:8px 2px}
+.res{position:sticky;top:96px;background:var(--black);color:var(--off);padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+.res .pic{width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.92}
+.res .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #34312d;padding-bottom:10px}
+.res .r span:first-child{color:#bdb7ae}
+.res .big{font-family:var(--serif);font-size:clamp(40px,5vw,58px);line-height:1}
+.res .sv{color:var(--sand);font-weight:600}
+.res .del{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.res .del label{display:flex;gap:8px;align-items:center;border:1px solid #3a3733;padding:10px;font-weight:500;cursor:pointer}
+.res .del input{width:auto;min-height:0}
+.res small{color:#a7a198}
+.res .acts{display:grid;gap:10px}
+@media(max-width:960px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static}.sizes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(180px,22vw,320px);gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .tall{grid-row:span 2}.gal .wide{grid-column:span 2}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal .wide{grid-column:span 2}}
+/* faq */
+.faq .list{display:grid;max-width:900px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--serif);font-size:28px;line-height:.8}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--stone);max-width:70ch;padding-bottom:20px}
 </style>
-<div class="rail" aria-label="TellMe">
-  <div class="track">
-    {[...RAIL, ...RAIL].map((t, i) => (
-      <a href={t.img.includes('/tee-') ? '#tees' : t.img.includes('/hood-') ? '#hoods' : t.img.includes('/set-') ? '#sets' : '#totes'} aria-hidden={i >= RAIL.length ? 'true' : undefined} tabindex={i >= RAIL.length ? '-1' : undefined}>
-        <img src={t.img} alt={i >= RAIL.length ? '' : t.name} loading="eager" decoding="async" width="300" height="400">
+
+<!-- B. Hero -->
+<section class="hero" aria-labelledby="h1">
+  <div class="pics" aria-hidden="true">
+    <img src={img('tee-taghazout-yellow')} alt="" width="576" height="1024" fetchpriority="high">
+    <img src={img('hood-imi-surf-brown')} alt="" width="768" height="1024">
+    <img src={img('hood-cherry-black')} alt="" width="768" height="1024">
+  </div>
+  <div class="txt">
+    <p class="kicker">{t.hero.k}</p>
+    <h1 id="h1"><bdi lang="en">Wear your story.</bdi></h1>
+    <p>{t.hero.sub}</p>
+    <div class="acts"><a class="btn light" href="#shop">{t.hero.c1}</a><a class="btn line-light" href="#story">{t.hero.c2}</a></div>
+  </div>
+</section>
+
+<div class="rail" aria-hidden="true"><div class="track">
+  {[...PRODUCTS, ...PRODUCTS].map((p) => <a href={pp(p)} tabindex="-1"><img src={img(p.images[0][0])} alt="" loading="lazy" width="300" height="400"></a>)}
+</div></div>
+
+<!-- C. Collections -->
+<section id="collections" class="band"><div class="in">
+  <div class="sec-head"><div><p class="kicker">TELLME</p><h2 class="display">{t.coll.t}</h2></div></div>
+  <div class="colls">
+    {Object.keys(TYPES).map((k) => (
+      <a href="#shop" data-filter={k} class="reveal"><img src={img(cover[k])} alt={COLLECTION[lang][k]} loading="lazy" width="768" height="1024">
+        <div class="lab"><b>{COLLECTION[lang][k]}</b><span>{priceText(k)}</span></div></a>))}
+  </div>
+</div></section>
+
+<!-- D. Heritage -->
+<section id="story" class="band story"><div class="in">
+  <div class="ph reveal"><img src={img('tee-imi-white')} alt="Imi Ouaddar — TELLME" loading="lazy" width="576" height="1024" style="object-position:50% 35%"><span class="tag">Imi Ouaddar · Atlantic coast</span></div>
+  <div>
+    <p class="kicker">{t.nav.story}</p>
+    <h2 class="display"><bdi lang="en">{t.her.t}</bdi></h2>
+    <p class="lead" style="margin-top:18px">{t.her.l}</p>
+    <div class="places">{t.her.p.map(([n, d]) => <div><b>{n}</b><p>{d}</p></div>)}</div>
+    <div class="name motif"><span class="tf" aria-hidden="true">ⵜⵍⵎⵉ</span><p>{t.her.name}</p></div>
+  </div>
+</div></section>
+
+<!-- E. Products -->
+<section id="shop" class="band"><div class="in">
+  <div class="sec-head"><div><p class="kicker">{t.nav.shop}</p><h2 class="display">{t.feat.t}</h2></div>
+    <div class="chips" role="group" id="chips">
+      <button aria-pressed="true" data-f="all">{lang === 'ar' ? 'الكل' : lang === 'fr' ? 'Tout' : 'All'}</button>
+      {Object.keys(TYPES).map((k) => <button aria-pressed="false" data-f={k}>{COLLECTION[lang][k]}</button>)}
+    </div></div>
+  <div class="grid-p" id="grid">
+    {PRODUCTS.map((p) => (
+      <a class="pc reveal" href={pp(p)} data-type={p.type}>
+        <div class="im">{p.images.slice(0, 2).map(([f], i) => <img src={img(f)} alt={i ? '' : `${p.name} — ${TYPE_NAME[lang][p.type]}`} loading="lazy" width="600" height="800">)}</div>
+        <div class="meta"><b>{p.name}</b><span>{TYPE_NAME[lang][p.type]} · {TYPES[p.type].spec[lang][TYPES[p.type].spec[lang].length > 2 ? 2 : 0]}</span>
+          <span class="pr">{single(p.type)}</span>
+          <div class="dots">{[...new Set(p.images.map((x) => x[1]))].map((c) => <i style={`background:${COLORS[c]}`} title={COLOR_NAME[lang][c]}></i>)}</div></div>
       </a>))}
   </div>
-</div>
-
-
-<style is:global>
-#collections .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
-.card{background:var(--b2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .pic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--b3)}
-.card .pic svg{width:62%;height:auto}
-.card .pic{overflow:hidden}
-.card .pic img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:22px}
-.card p{color:var(--mute);margin:0}
-.dots{display:flex;gap:8px;margin:8px 0 12px}
-.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--b3);outline:1px solid #5c544a}
-.card .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
-</style>
-<section id="collections" class="band"><div class="in">
-  <h2 set:html={d.c0}></h2>
-  <p class="lead" set:html={d.c1}></p>
-  <div class="grid" id="cards">
-    {d.prod.map(([k,n,x])=> (
-      <article class="card"><div class="pic">{k==='set' ? <img src="/img/set-goodvibes-pink-beach.webp" alt={n} loading="lazy" width="768" height="1024" style="object-position:50% 30%"> : k==='hood' ? <img src="/img/hood-butterfly-burgundy.webp" alt={n} loading="lazy" width="768" height="1024" style="object-position:50% 45%"> : k==='tee' ? <img src="/img/tee-imi-white.webp" alt={n} loading="lazy" width="576" height="1024" style="object-position:50% 40%"> : k==='tote' ? <img src="/img/totes-trio.webp" alt={n} loading="lazy" width="1024" height="576"> : <svg viewBox="-110 -10 220 320" aria-hidden="true" set:html={SH[k](HEX[COLS[k][0]])}></svg>}</div>
-      <div class="body"><h3>{n}</h3><p>{x}</p>
-      <div class="dots">{COLS[k].map(c=> <i style={`background:${HEX[c]}`} title={d.col[c]}></i>)}</div>
-      <a class="btn" href="#commande" data-p={k}>{d.n5}</a></div></article>))}
-  </div>
 </div></section>
 
-<style is:global>
-#qual{border-block:1px solid var(--b3)}
-#qual .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:28px}
-#qual .fig{border-top:2px solid var(--gold);padding-top:16px}
-#qual .fig b{display:block;font-size:clamp(48px,6vw,72px);line-height:1;color:var(--gold);font-weight:900}
-#qual .fig b small{font-size:.32em;margin-inline-start:6px;letter-spacing:.02em}
-#qual .fig p{color:var(--mute);margin-top:10px}
-</style>
-<section id="qual" class="band"><div class="in">
-  <h2>{x.qt}</h2>
-  <p class="lead">{x.ql}</p>
-  <div class="figs">
-    {x.q.map(([n, u, t]) => <div class="fig"><b>{n}<small>{u}</small></b><p>{t}</p></div>)}
-  </div>
-</div></section>
-<style is:global>
-.spec{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.spec span{border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
-#tees .row,#hoods .row,#sets .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:26px}
-#tees figure,#hoods figure,#sets figure{margin:0;background:var(--b2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-#tees figure img,#hoods figure img,#sets figure img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;display:block}
-#tees figcaption,#hoods figcaption,#sets figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;font-weight:700;flex:1}
-#tees figcaption span,#hoods figcaption span,#sets figcaption span{color:var(--mute);font-weight:500}
-#tees figcaption a,#hoods figcaption a,#sets figcaption a{margin-top:10px;align-self:flex-start;min-height:44px;font-size:15px}
-</style>
-<section id="tees" class="band"><div class="in">
-  <h2>{te.t}</h2>
-  <p class="lead">{te.l}</p>
-  <div class="spec">{te.spec.map(x=> <span>{x}</span>)}</div>
-  <div class="row">
-    {TEE_ITEMS.map(t => (
-      <figure>
-        <img src={t.img} alt={`${t.name} · ${t.col[lang]}`} loading="lazy" width="576" height="1024">
-        <figcaption>{t.name}<span>{t.col[lang]}</span><a class="btn" href={wa(`${te.hi} « ${t.name} » (${t.col[lang]}).`)} target="_blank" rel="noopener">{te.ask}</a></figcaption>
-      </figure>))}
-  </div>
-</div></section>
-<style is:global>#hoods{background:var(--b2)}#hoods figure{background:var(--b3)}#hoods figure img{aspect-ratio:3/4}</style>
-<section id="hoods" class="band"><div class="in">
-  <h2>{ho.t}</h2>
-  <p class="lead">{ho.l}</p>
-  <div class="spec">{ho.spec.map(x=> <span>{x}</span>)}</div>
-  <div class="row">
-    {HOOD_ITEMS.map(t => (
-      <figure>
-        <img src={t.img} alt={`${t.name} · ${t.col[lang]}`} loading="lazy" width="768" height="1024">
-        <figcaption>{t.name}<span>{t.col[lang]}</span><a class="btn" href={wa(`${ho.hi} « ${t.name} » (${t.col[lang]}).`)} target="_blank" rel="noopener">{ho.ask}</a></figcaption>
-      </figure>))}
-  </div>
-</div></section>
-<style is:global>#sets figure img{aspect-ratio:3/4}</style>
-<section id="sets" class="band"><div class="in">
-  <h2>{se.t}</h2>
-  <p class="lead">{se.l}</p>
-  <div class="row">
-    {SET_ITEMS.map(t => (
-      <figure>
-        <img src={t.img} alt={`${t.name} · ${t.col[lang]}`} loading="lazy" width={t.w} height={t.h}>
-        <figcaption>{t.name}<span>{t.col[lang]}</span><a class="btn" href={wa(`${se.hi} « ${t.name} » (${t.col[lang]}).`)} target="_blank" rel="noopener">{se.ask}</a></figcaption>
-      </figure>))}
-  </div>
-</div></section>
-<style is:global>
-#totes{background:var(--b2);color:var(--ink)}
-#totes .lead{color:var(--mute)}
-#totes .hero-img{width:100%;height:auto;border-radius:20px;display:block;margin:26px 0 22px;aspect-ratio:16/9;object-fit:cover}
-#totes .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
-#totes figure{margin:0;background:var(--b3);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-#totes figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
-#totes figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;font-weight:700;flex:1}
-#totes figcaption a{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
-#totes .life{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;margin-top:22px}
-#totes .life img{width:100%;height:auto;max-height:560px;object-fit:cover;border-radius:16px;display:block}
-#totes .life p{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.1;max-width:none}
-@media(max-width:600px){#totes .life{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="totes" class="band"><div class="in">
-  <h2>{tt.t}</h2>
-  <p class="lead">{tt.l}</p>
-  <img class="hero-img" src="/img/totes-trio.webp" alt={tt.trio} width="1024" height="576">
-  <div class="row">
-    {TOTE_ITEMS.map(t => (
-      <figure>
-        <img src={t.img} alt={t.name} loading="lazy" width="960" height="1200">
-        <figcaption>{t.name}<a class="btn" href={wa(`${tt.hi} « ${t.name} ».`)} target="_blank" rel="noopener">{tt.ask}</a></figcaption>
-      </figure>))}
-  </div>
-  <div class="life">
-    <img src="/img/life-palms.webp" alt={TOTE_ITEMS[0].name} loading="lazy" width="960" height="1195">
-    <p>{tt.life}<br><span style="color:#d4ae55">Small Village, Big Waves, Good Vibes</span></p>
-  </div>
-</div></section>
-
-<style is:global>
-#imi{background:linear-gradient(180deg,#e2c272,#b8913a);color:#0b0b0b}
-#imi .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-#imi .lead{color:#2a2108}
-#imi .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#imi .pr figure{margin:0;background:#1d1410;border-radius:16px;padding:16px;text-align:center;color:var(--ink);font-weight:700}
-#imi .pr img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;margin-bottom:10px;display:block}
-#imi .pr figure{padding:10px}
-#imi .btn{border-color:#1d1410;color:#1d1410;margin-top:8px}
-@media(max-width:760px){#imi .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="imi" class="band"><div class="in">
+<!-- F. Custom -->
+<section id="custom" class="band custom"><div class="in">
+  <img class="im reveal" src={img('tee-taghazout-black')} alt="" loading="lazy" width="576" height="1024">
   <div>
-    <h2 set:html={d.i0}></h2>
-    <p class="lead" set:html={d.i1}></p>
-    <a class="btn wa-link" href={wa(d.imi)} set:html={d.i2}></a>
-  </div>
-  <div class="pr">
-    <figure>
-      <img src="/img/tee-imi-white.webp" alt="" width="576" height="1024" loading="lazy">
-      <span set:html={d.i3}></span>
-    </figure>
-    <figure>
-      <img src="/img/tote-tajine.webp" alt="" width="960" height="1200" loading="lazy">
-      <span set:html={d.i4}></span>
-    </figure>
+    <p class="kicker" style="color:var(--sand)">{t.nav.custom}</p>
+    <h2 class="display"><bdi lang="en">{t.custom.t}</bdi></h2>
+    <p class="lead" style="margin:18px 0 26px">{t.custom.l}</p>
+    <ol class="steps">{t.custom.s.map(([b, d], i) => <li><span>0{i + 1}</span><div><b>{b}</b><p>{d}</p></div></li>)}</ol>
+    <a class="btn light" href="#calc" style="margin-top:26px">{t.custom.cta}</a>
   </div>
 </div></section>
 
-<style is:global>
-#custom .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:28px;counter-reset:s}
-.step{border-top:3px solid var(--ink);padding-top:18px}
-.step b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--bg);font-size:20px;margin-bottom:14px}
-.step h3{font-size:21px;margin-bottom:8px}
-.step p{color:var(--mute)}
-</style>
-<section id="custom" class="band"><div class="in">
-  <h2 set:html={d.u0}></h2>
-  <p class="lead" set:html={d.u1}></p>
-  <div class="steps">
-    <div class="step"><b>1</b><h3 set:html={d.u2}></h3><p set:html={d.u3}></p></div>
-    <div class="step"><b>2</b><h3 set:html={d.u4}></h3><p set:html={d.u5}></p></div>
-    <div class="step"><b>3</b><h3 set:html={d.u6}></h3><p set:html={d.u7}></p></div>
+<!-- Wholesale + calculator -->
+<section id="wholesale" class="band"><div class="in">
+  <p class="kicker">{t.nav.whole}</p>
+  <h2 class="display"><bdi lang="en">{t.whole.t}</bdi></h2>
+  <p class="lead" style="margin-top:18px">{t.whole.l}</p>
+  <span class="hi">{t.whole.hi}</span>
+  <div class="tiers">
+    {['tee', 'hood', 'tote'].map((k) => (
+      <div class="tier reveal" data-tier={k}><h3>{COLLECTION[lang][k]}</h3><small>{t.whole[k]}</small>
+        <table><thead class="sr"><tr><th>{t.whole.q}</th><th>{t.whole.p}</th></tr></thead><tbody>
+          {TIERS[k].map((r, i) => <tr class={r[0] >= 10 ? 'w' : ''} data-i={i}><td>{tierLabel(TIERS[k], i)} {t.calc.pieces}</td><td>{fmt(r[1])}</td></tr>)}
+        </tbody></table></div>))}
+  </div>
+  <p style="color:var(--stone);margin-top:14px;font-size:14px">{t.whole.pend}</p>
+
+  <div class="calc" id="calc">
+    <form id="cf" novalidate>
+      <div><h3 class="display" style="font-size:34px">{t.calc.t}</h3><p class="lead" style="font-size:15px;margin-top:8px">{t.calc.l}</p></div>
+      <div class="two">
+        <label>{t.calc.prod}<select id="c-p">{Object.keys(TYPES).map((k) => <option value={k}>{TYPE_NAME[lang][k]}</option>)}</select></label>
+        <label>{t.calc.color}<select id="c-c"></select></label>
+      </div>
+      <div id="c-sz"><span style="font-size:14px;font-weight:600">{t.calc.sizes}</span>
+        <div class="sizes" style="margin-top:6px">{SIZES.map((s) => <label>{s}<input type="number" min="0" inputmode="numeric" id={`c-s-${s}`} value={s === 'M' ? 1 : 0}></label>)}</div></div>
+      <label id="c-qw" hidden>{t.calc.qty}<input type="number" min="1" inputmode="numeric" id="c-q" value="1"></label>
+      <div class="two">
+        <label id="c-posw">{t.calc.pos}<select id="c-pos"><option value="both">{t.calc.both}</option><option value="front">{t.calc.front}</option><option value="back">{t.calc.back}</option></select></label>
+        <label>{t.calc.design}<select id="c-d"></select></label>
+      </div>
+      <label>{t.calc.desc}<textarea id="c-desc" placeholder={t.calc.descPh}></textarea></label>
+      <div class="two">
+        <label>{t.calc.name}<input id="c-n" autocomplete="name"></label>
+        <label>{t.calc.phone}<input id="c-ph" type="tel" autocomplete="tel" inputmode="tel" dir="ltr"></label>
+      </div>
+      <label>{t.calc.email}<input id="c-e" type="email" autocomplete="email" dir="ltr"></label>
+      <p style="font-size:14px;color:var(--stone);margin:0">{t.calc.file}</p>
+    </form>
+    <aside class="res" aria-live="polite">
+      <img class="pic" id="r-pic" src={img(cover.tee)} alt="" width="768" height="480">
+      <div class="r"><span>{t.calc.qty}</span><span id="r-q"></span></div>
+      <div class="r"><span>{t.calc.unit}</span><span id="r-u"></span></div>
+      <div class="r"><span>{t.calc.total}</span><span id="r-s"></span></div>
+      <div class="r"><span>{t.calc.save}</span><span class="sv" id="r-v"></span></div>
+      <div class="del" role="radiogroup" aria-label={t.calc.del}>
+        <label><input type="radio" name="cdel" value="agadir" checked> {t.calc.agadir} · {fmt(SHIPPING.agadir)}</label>
+        <label><input type="radio" name="cdel" value="morocco"> {t.calc.morocco} · {fmt(SHIPPING.morocco)}</label>
+      </div>
+      <div><span style="color:#bdb7ae;font-size:14px">{t.calc.est}</span><div class="big" id="r-t"></div></div>
+      <small id="r-note">{t.calc.note}</small>
+      <div class="acts"><a class="btn wa" id="r-send" href="#" target="_blank" rel="noopener">{t.calc.send}</a><button class="btn line-light" id="r-add" type="button">{t.calc.addBag}</button></div>
+    </aside>
   </div>
 </div></section>
 
-<style is:global>
-#gros{background:var(--b2)}
-#gros .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-#gros ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-#gros li{background:var(--b3);border-radius:14px;padding:16px 18px;font-weight:700}
-#gros li span{display:block;color:var(--mute);font-weight:500;font-size:15px}
-@media(max-width:760px){#gros .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="gros" class="band"><div class="in">
-  <div>
-    <h2 set:html={d.g0}></h2>
-    <p class="lead" set:html={d.g1}></p>
-    <a class="btn cr wa-link" href={wa(d.gros)} set:html={d.g2}></a>
-  </div>
-  <ul>
-    <li set:html={d.g3}></li>
-    <li set:html={d.g4}></li>
-    <li set:html={d.g5}></li>
-  </ul>
+<!-- G. Gallery -->
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="sec-head"><div><p class="kicker" lang="en">Campaign</p><h2 class="display">{t.gal.t}</h2></div><p class="lead">{t.gal.l}</p></div>
+  <div class="gal">{gallery.map(([f, c]) => <img class={`${c} reveal`} src={img(f)} alt="" loading="lazy" width="800" height="800">)}</div>
 </div></section>
 
-<style is:global>
-#commande .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
-form{background:var(--b2);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:grid;gap:6px;font-weight:700;font-size:15px}
-label.w{grid-column:1/-1}
-select,input,textarea{font:16px Archivo,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);border:1px solid #4a443c;border-radius:12px;min-height:48px;padding:10px 12px;width:100%}
-textarea{min-height:90px;resize:vertical}
-.prev{grid-column:1/-1;background:var(--bg);border-radius:12px;padding:12px 14px;color:var(--mute);font-size:15px;white-space:pre-wrap}
-form .btn{grid-column:1/-1;justify-content:center}
-.ph{font-size:15px;color:var(--mute);margin-top:10px}
-@media(max-width:760px){#commande .in{grid-template-columns:minmax(0,1fr)}}
-.pick{margin:22px 0 0;position:relative;max-width:360px;border-radius:18px;overflow:hidden;background:var(--b2)}
-.pick img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:opacity .25s}
-.pick figcaption{position:absolute;inset:auto 0 0 0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:grid;gap:2px}
-.pick figcaption span{color:var(--gold);font-weight:700;font-size:14px}
-.pick figcaption b{font-size:18px}
-@media(max-width:760px){.pick{max-width:none}}
-</style>
-<section id="commande" class="band"><div class="in">
-  <div>
-    <h2 set:html={d.o0}></h2>
-    <p class="lead" set:html={d.o1}></p>
-    <p class="ph" set:html={d.o2}></p>
-    <p style="font-size:26px;font-weight:900" dir="ltr">+212 6 22 10 29 77</p>
-    <figure class="pick"><img id="fp" src="/img/tee-imi-white.webp" alt="" width="576" height="1024"><figcaption><span>{x.pick}</span><b id="fpt"></b></figcaption></figure>
-  </div>
-  <form id="f">
-    <label class="w"><span set:html={d.f1}></span><select id="p"></select></label>
-    <label><span set:html={d.f2}></span><select id="c"></select></label>
-    <label><span set:html={d.f3}></span><select id="s"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
-    <label><span set:html={d.f4}></span><input id="q" type="number" min="1" value="1" inputmode="numeric"></label>
-    <label><span set:html={d.f5}></span><select id="d"></select></label>
-    <label class="w"><span set:html={d.f6}></span><input id="n" autocomplete="name"></label>
-    <label class="w"><span set:html={d.f7}></span><textarea id="r"></textarea></label>
-    <div class="prev" id="pv" aria-live="polite"></div>
-    <button class="btn wa" type="submit" set:html={d.f8}></button>
-  </form>
+<!-- FAQ -->
+<section id="faq" class="band faq" style="background:var(--soft)"><div class="in">
+  <h2 class="display" style="margin-bottom:30px">{t.faq.t}</h2>
+  <div class="list">{t.faq.q.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
 </div></section>
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}></script>
 
-<style is:global>
-#faq .list{margin-top:24px;display:grid;gap:12px;max-width:860px}
-#faq details{background:var(--b2);border-radius:14px;padding:0 20px}
-#faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;min-height:44px}
-#faq summary::-webkit-details-marker{display:none}
-#faq summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
-#faq details[open] summary::after{content:"−"}
-#faq details p{color:var(--mute);margin:0 0 18px}
-</style>
-<section id="faq" class="band"><div class="in">
-  <h2>{x.ft}</h2>
-  <div class="list">
-    {x.faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
-  </div>
-</div></section>
-<script type="application/ld+json" set:html={JSON.stringify(faqLd)}></script>
-<style is:global>
-#nom{text-align:center}
-#nom .big{font-family:"Noto Sans Tifinagh",sans-serif;font-size:clamp(56px,11vw,120px);line-height:1;color:var(--red);margin-bottom:12px}
-#nom p{margin-inline:auto}
-</style>
-<section id="nom" class="band"><div class="in">
-  <div class="big">ⵜⵍⵎⵉ</div>
-  <h2 set:html={d.m0}></h2>
-  <p class="lead" set:html={d.m1}></p>
-</div></section>
-
-<style is:global>
-footer{background:#070707;color:var(--ink);border-top:2px solid var(--gold)}
-footer a{color:var(--gold)}
-footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
-footer h3{font-size:18px;margin-bottom:8px}
-footer p{margin:0 0 6px}
-footer a{font-weight:700}
-footer .end{grid-column:1/-1;border-top:1px solid #2a2620;color:var(--mute);padding-top:16px;font-size:14px}
-</style>
-<footer class="band"><div class="in">
-  <div><img src="/img/logo-full.svg" alt="TellMe ⵜⵍⵎⵉ" width="160" height="160" style="width:150px;height:auto;margin-bottom:10px"><p set:html={d.z1}></p></div>
-  <div><h3 set:html={d.z2}></h3><p set:html={d.z3}></p><p><a href="https://www.google.com/maps/search/?api=1&query=Hay+Tafrat+Aourir+Agadir" set:html={d.z4}></a></p></div>
-  <div><h3>Instagram</h3><p><a href="https://www.instagram.com/tellme7544" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1-1 0-1.8.2-2.4.5-.7.3-1.2.6-1.8 1.2S2.9 5 2.6 5.6c-.3.6-.5 1.4-.5 2.4C2 9 2 9.3 2 12s0 3 .1 4.1c0 1 .2 1.8.5 2.4.3.7.6 1.2 1.2 1.8s1.1.9 1.8 1.2c.6.3 1.4.5 2.4.5 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c1 0 1.8-.2 2.4-.5.7-.3 1.2-.6 1.8-1.2s.9-1.1 1.2-1.8c.3-.6.5-1.4.5-2.4.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c0-1-.2-1.8-.5-2.4-.3-.7-.6-1.2-1.2-1.8S19 2.9 18.4 2.6c-.6-.3-1.4-.5-2.4-.5C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1.9 0 1.5.2 1.8.3.5.2.8.4 1.1.7.3.3.6.7.7 1.1.1.3.3.9.3 1.8.1 1 .1 1.4.1 4s0 3-.1 4c0 .9-.2 1.5-.3 1.8-.2.5-.4.8-.7 1.1-.3.3-.7.6-1.1.7-.3.1-.9.3-1.8.3-1 .1-1.4.1-4 .1s-3 0-4-.1c-.9 0-1.5-.2-1.8-.3-.5-.2-.8-.4-1.1-.7-.3-.3-.6-.7-.7-1.1-.1-.3-.3-.9-.3-1.8-.1-1-.1-1.4-.1-4s0-3 .1-4c0-.9.2-1.5.3-1.8.2-.5.4-.8.7-1.1.3-.3.7-.6 1.1-.7.3-.1.9-.3 1.8-.3 1-.1 1.3-.1 4-.1z"/></svg>@tellme7544</a></p></div>
-  <div><h3>WhatsApp</h3><p dir="ltr" style="text-align:start">+212 6 22 10 29 77</p><p><a class="wa-link" href={wa(d.hello)} set:html={d.z5}></a></p></div>
-  <div class="end">© {new Date().getFullYear()} TellMe · Aourir, Maroc</div>
-</div></footer>
-
-
-<style is:global>
-@view-transition{navigation:auto}
-#tees figure img,#hoods figure img,#sets figure img,#totes .row figure img,#totes .hero-img{cursor:zoom-in}
-dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;color:var(--ink)}
-dialog.lb::backdrop{background:rgba(0,0,0,.92)}
-.lb .wrap{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 16px 20px;gap:14px}
-.lb img{max-width:min(92vw,900px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:12px;display:block}
-.lb .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;text-align:center}
-.lb .bar b{font-size:18px}
-.lb button{position:fixed;width:48px;height:48px;border-radius:50%;border:1px solid #3a352d;background:rgba(20,18,16,.85);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
-.lb .x{top:14px;inset-inline-end:14px}
-.lb .pv{top:50%;inset-inline-start:14px;transform:translateY(-50%)}
-.lb .nx{top:50%;inset-inline-end:14px;transform:translateY(-50%)}
-[dir=rtl] .lb .pv,[dir=rtl] .lb .nx{scale:-1 1}
-.hero .rack{animation:kb 18s ease-in-out infinite alternate}
-@keyframes kb{to{transform:scale(1.035)}}
-@supports (animation-timeline:view()){
-  #tees figure,#hoods figure,#sets figure,#totes figure,.card,.fig,.step{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-  @keyframes rise{from{opacity:.35;transform:translateY(28px) scale(.97)}}
-}
-h1{background:linear-gradient(100deg,var(--ink) 40%,var(--gold) 50%,var(--ink) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out 1s infinite}
-@keyframes shine{0%,70%{background-position:100% 0}100%{background-position:-50% 0}}
-@media (prefers-reduced-motion:reduce){h1{color:var(--ink);background:none}}
-</style>
-<dialog class="lb" id="lb" aria-label={x.zoom}>
-  <div class="wrap">
-    <img id="lbi" src="/img/hero-shop.webp" alt="">
-    <div class="bar"><b id="lbt"></b><a class="btn wa" id="lba" href="#" target="_blank" rel="noopener">{x.fab}</a></div>
-  </div>
-  <button class="x" id="lbx" aria-label={x.lbc}>✕</button>
-  <button class="pv" id="lbp" aria-label={x.lbp}>‹</button>
-  <button class="nx" id="lbn" aria-label={x.lbn}>›</button>
-</dialog>
-<style is:global>
-.fab{position:fixed;inset-inline-end:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#06210f;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.fab:hover{transform:scale(1.06)}
-.fab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-</style>
-<a class="fab" href={wa(d.hello)} target="_blank" rel="noopener" aria-label={x.fab} title={x.fab}><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
-<script is:inline define:vars={{ client }}>
+<script is:inline define:vars={{ calcData }}>
 {
-const {prod,col,des,msg,COLS,WA}=client;
-const $=i=>document.getElementById(i);
-const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-$('p').innerHTML=prod.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
-$('d').innerHTML=des.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
-function fillC(){const k=$('p').value;$('c').innerHTML=COLS[k].map(c=>`<option value="${c}">${col[c]}</option>`).join('');$('s').disabled=k==='tote'}
-const sel=e=>e.options[e.selectedIndex]?.text||'';
-function order(){
-  const m=msg,s=m.sep,L=[m.hi,
-  `• ${m.p}${s}${sel($('p'))}`,`• ${m.c}${s}${sel($('c'))}`,
-  `• ${m.s}${s}${$('p').value==='tote'?'—':$('s').value}`,
-  `• ${m.q}${s}${Math.max(1,parseInt($('q').value)||1)}`,`• ${m.d}${s}${sel($('d'))}`];
-  const n=$('n').value.trim(),r=$('r').value.trim();
-  if(n)L.push(`• ${m.n}${s}${n}`);if(r)L.push(`• ${m.r}${s}${r}`);
-  return L.join('\n');
-}
-const prev=()=>{$('pv').textContent=order()};
-fillC();prev();
-$('p').addEventListener('change',()=>{fillC();prev()});
-$('f').addEventListener('input',prev);$('f').addEventListener('change',prev);
-$('cards').addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a){$('p').value=a.dataset.p;fillC();prev()}});
-$('f').addEventListener('submit',e=>{e.preventDefault();window.open(wa(order()),'_blank','noopener')});
-// live product preview in order form
-const PIC={tee:{white:'tee-imi-white',yellow:'tee-taghazout-yellow',black:'tee-taghazout-black',_:'tee-imi-white'},hood:{brown:'hood-imi-surf-brown',burgundy:'hood-butterfly-burgundy',black:'hood-cherry-black',white:'hood-cherry-white',_:'hood-butterfly-burgundy'},set:{black:'set-butterfly-black',pink:'set-goodvibes-pink-beach',_:'set-goodvibes-pink-beach'},tote:{_:'tote-palms'}};
-function pic(){const k=$('p').value,c=$('c').value,m=PIC[k]||PIC.tee,f=m[c]||m._,src='/img/'+f+'.webp',im=$('fp');
-  if(!im.src.endsWith(src)){im.style.opacity=0;setTimeout(()=>{im.src=src;im.onload=()=>im.style.opacity=1},150)}
-  $('fpt').textContent=sel($('p'))+' · '+sel($('c'))}
-$('f').addEventListener('change',pic);$('cards').addEventListener('click',()=>setTimeout(pic));pic();
-// lightbox for product galleries
-const figs=[...document.querySelectorAll('#tees figure,#hoods figure,#sets figure,#totes .row figure')];
-const lb=$('lb');let cur=0;
-function show(i){cur=(i+figs.length)%figs.length;const f=figs[cur],im=f.querySelector('img'),a=f.querySelector('a');
-  $('lbi').src=im.src;$('lbi').alt=im.alt;$('lbt').textContent=f.querySelector('figcaption')?.childNodes[0]?.textContent||im.alt;$('lba').href=a?a.href:wa('');}
-figs.forEach((f,i)=>f.querySelector('img').addEventListener('click',()=>{show(i);lb.showModal()}));
-const hi=document.querySelector('#totes .hero-img');if(hi)hi.addEventListener('click',()=>{$('lbi').src=hi.src;$('lbt').textContent=hi.alt;$('lba').href=wa('');lb.showModal()});
-$('lbx').onclick=()=>lb.close();$('lbp').onclick=()=>show(cur-1);$('lbn').onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('wrap'))lb.close()});
-lb.addEventListener('keydown',e=>{const r=document.dir==='rtl';if(e.key==='ArrowRight')show(cur+(r?-1:1));if(e.key==='ArrowLeft')show(cur+(r?1:-1))});
-let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+((d<0)!==(document.dir==='rtl')?1:-1))});
+const D=calcData,c=D.c,$=i=>document.getElementById(i),fmt=n=>'\u2066'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' DH\u2069';
+const unit=(t,q)=>{const T=D.TIERS[t];if(!T)return null;let p=T[0][1];for(const[m,v]of T)if(q>=m)p=v;return p};
+// collection cards + chips filter
+const grid=$('grid'),chips=$('chips');
+function filt(f){chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));grid.querySelectorAll('.pc').forEach(a=>a.hidden=!(f==='all'||a.dataset.type===f))}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filt(b.dataset.f)});
+document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>filt(a.dataset.filter)));
+// calculator
+const P=$('c-p');
+function fillType(){const k=P.value,T=D.types[k];
+  $('c-c').innerHTML=T.colors.map(x=>`<option value="${x}">${D.cn[x]}</option>`).join('');
+  $('c-d').innerHTML=[...D.designs[k],c.own].map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+  $('c-sz').hidden=!T.sizes;$('c-qw').hidden=T.sizes;$('c-posw').hidden=k==='tote';$('r-pic').src=D.pics[k];calc()}
+function qtys(){const k=P.value;if(!D.types[k].sizes)return{total:Math.max(0,parseInt($('c-q').value)||0),by:{}};
+  const by={};let total=0;D.SIZES.forEach(s=>{const v=Math.max(0,parseInt($('c-s-'+s).value)||0);if(v){by[s]=v;total+=v}});return{total,by}}
+function calc(){const k=P.value,{total,by}=qtys(),u=unit(k,total),single=D.TIERS[k]?.[0][1];
+  const dv=document.querySelector('input[name=cdel]:checked').value,del=total?D.SHIPPING[dv]:0;
+  $('r-q').textContent=total+' '+c.pieces;
+  // highlight active tier
+  document.querySelectorAll('.tier tr').forEach(r=>r.classList.remove('on'));
+  if(u!=null&&total){const T=D.TIERS[k];let idx=0;T.forEach((r,i)=>{if(total>=r[0])idx=i});document.querySelector(`.tier[data-tier="${k}"] tr[data-i="${idx}"]`)?.classList.add('on')}
+  if(u==null){$('r-u').textContent='—';$('r-s').textContent='—';$('r-v').textContent='—';$('r-t').textContent=c.pending.split('.')[0];$('r-t').style.fontSize='24px';$('r-note').textContent=c.pending+' '+c.note}
+  else{const sub=u*total,sv=(single-u)*total;$('r-u').textContent=fmt(u);$('r-s').textContent=fmt(sub);$('r-v').textContent=sv>0?fmt(sv)+' · '+c.saveVs:'—';$('r-t').textContent=fmt(sub+del);$('r-t').style.fontSize='';$('r-note').textContent=c.note}
+  const sel=e=>e.options[e.selectedIndex]?.text||'',L=[c.hiMsg,`• ${c.prod}: ${D.tn[k]}`,`• ${c.color}: ${sel($('c-c'))}`];
+  if(D.types[k].sizes)L.push(`• ${c.sizes}: ${Object.entries(by).map(([s,v])=>s+' × '+v).join(', ')||'—'}`);
+  L.push(`• ${c.qty}: ${total}`);if(k!=='tote')L.push(`• ${c.pos}: ${sel($('c-pos'))}`);L.push(`• ${c.design}: ${sel($('c-d'))}`);
+  const ds=$('c-desc').value.trim();if(ds)L.push(`• ${c.desc}: ${ds}`);
+  if(u!=null){L.push(`• ${c.unit}: ${fmt(u)}`,`• ${c.total}: ${fmt(u*total)}`)}else L.push(`• ${c.unit}: ${c.pending}`);
+  L.push(`• ${c.del}: ${dv==='agadir'?c.agadir:c.morocco} (${fmt(D.SHIPPING[dv])})`);if(u!=null)L.push(`• ${c.est}: ${fmt(u*total+del)}`);
+  const n=$('c-n').value.trim(),ph=$('c-ph').value.trim(),em=$('c-e').value.trim();
+  if(n)L.push(`• ${c.name}: ${n}`);if(ph)L.push(`• ${c.phone}: ${ph}`);if(em)L.push(`• ${c.email}: ${em}`);
+  $('r-send').href=`https://wa.me/${D.WA}?text=${encodeURIComponent(L.join('\n'))}`;
+  $('r-send').toggleAttribute('aria-disabled',!total)}
+P.addEventListener('change',fillType);$('cf').addEventListener('input',calc);$('cf').addEventListener('change',calc);
+document.querySelectorAll('input[name=cdel]').forEach(x=>x.addEventListener('change',calc));
+$('r-add').addEventListener('click',()=>{const k=P.value,{total,by}=qtys();if(!total||!window.TMBag)return;const d=$('c-d'),name=d.options[d.selectedIndex].text,col=$('c-c').value;
+  if(D.types[k].sizes)Object.entries(by).forEach(([s,v])=>TMBag.add({id:'calc-'+k+'-'+d.value,type:k,name,color:col,size:s,qty:v,img:D.pics[k]}));
+  else TMBag.add({id:'calc-'+k+'-'+d.value,type:k,name,color:col,size:'',qty:total,img:D.pics[k]})});
+fillType();
 }
 </script>

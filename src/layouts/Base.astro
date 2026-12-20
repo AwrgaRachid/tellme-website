@@ -1,20 +1,18 @@
 ---
-import { SEO, PATH, WA } from '../i18n.js';
-const { lang } = Astro.props;
-const seo = SEO[lang];
+import { UI, WA, IG, ROOT } from '../data/ui.js';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Bag from '../components/Bag.astro';
+const { lang, path = '', title, desc, ld, image = '/og.jpg' } = Astro.props;
+const t = UI[lang];
 const site = Astro.site;
-const canonical = new URL(PATH[lang], site).href;
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'ClothingStore',
-  name: 'TellMe',
-  alternateName: 'ⵜⵍⵎⵉ',
-  description: seo.desc,
-  url: new URL('/', site).href,
-  telephone: '+' + WA,
-  sameAs: ['https://www.instagram.com/tellme7544'],
-  logo: new URL('/img/logo-full.svg', site).href,
-  image: new URL('/og.jpg', site).href,
+const urlFor = (l) => new URL(ROOT[l] + path, site).href;
+const pageTitle = title || t.meta.title;
+const pageDesc = desc || t.meta.desc;
+const store = {
+  '@context': 'https://schema.org', '@type': 'ClothingStore', name: 'TELLME', alternateName: 'ⵜⵍⵎⵉ',
+  url: new URL('/', site).href, logo: new URL('/img/logo-full.svg', site).href, image: new URL('/og.jpg', site).href,
+  telephone: '+' + WA, sameAs: [IG], priceRange: '35–250 MAD', currenciesAccepted: 'MAD', paymentAccepted: 'Cash',
   address: { '@type': 'PostalAddress', streetAddress: 'Hay Tafrat', addressLocality: 'Aourir', addressRegion: 'Agadir', addressCountry: 'MA' },
 };
 ---
@@ -22,51 +20,82 @@ const ld = {
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{seo.title}</title>
-<meta name="description" content={seo.desc}>
-<link rel="canonical" href={canonical}>
-{Object.entries(PATH).map(([l, p]) => <link rel="alternate" hreflang={l} href={new URL(p, site).href}>)}
-<link rel="alternate" hreflang="x-default" href={new URL('/', site).href}>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{pageTitle}</title>
+<meta name="description" content={pageDesc}>
+<link rel="canonical" href={urlFor(lang)}>
+{Object.keys(ROOT).map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)}>)}
+<link rel="alternate" hreflang="x-default" href={urlFor('fr')}>
 <meta property="og:type" content="website">
-<meta property="og:title" content={seo.title}>
-<meta property="og:description" content={seo.desc}>
-<meta property="og:url" content={canonical}>
-<meta property="og:locale" content={lang === 'fr' ? 'fr_MA' : lang === 'ar' ? 'ar_MA' : 'en_US'}>
-<meta name="theme-color" content="#0b0b0b">
+<meta property="og:site_name" content="TELLME">
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={pageDesc}>
+<meta property="og:url" content={urlFor(lang)}>
+<meta property="og:image" content={new URL(image, site).href}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171717">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta property="og:image" content={new URL("/og.jpg", site).href}>
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+Arabic:wght@500;700;900&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
-<script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(store)}></script>
+{ld && <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>}
 <style is:global>
-:root{color-scheme:dark;--bg:#0b0b0b;--b2:#181614;--b3:#24211e;--ink:#f3ead8;--mute:#b9ae9b;--red:#d4ae55;--gold:#d4ae55;--wa:#25d366}
+:root{
+  --black:#171717;--off:#F5F2EC;--sand:#D8CBB8;--stone:#77736E;--gold:#B8955A;
+  --line:#E3DCD0;--soft:#ECE6DC;--ink:var(--black);--bg:var(--off);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:Manrope,'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
-[dir=rtl] body{font-family:"Noto Sans Arabic",Archivo,system-ui,sans-serif}
-h1,h2,h3{line-height:1.05;margin:0;font-weight:900}
-h2{font-size:clamp(30px,4.5vw,48px);margin-bottom:14px}
-p{margin:0 0 12px;max-width:62ch}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+[dir=rtl] body{font-family:'Noto Sans Arabic',Manrope,system-ui,sans-serif}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
 a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.lead{color:var(--mute);font-size:17px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);font-size:16px;cursor:pointer}
-.btn.wa{background:var(--wa);border-color:var(--wa);color:#06210f}
-.btn.cr{background:var(--gold);border-color:var(--gold);color:#0b0b0b}
-.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.tf{font-family:"Noto Sans Tifinagh",sans-serif}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.05}
+.display{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h2.display{font-size:clamp(36px,5.2vw,64px)}
+p{margin:0 0 12px}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,18px,env(safe-area-inset-left))}
+.in{max-width:1320px;margin:0 auto}
+.lead{color:var(--stone);font-size:17px;max-width:58ch}
+.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);margin-bottom:16px;font-weight:600}
+[dir=rtl] .kicker{letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--black);background:var(--black);color:var(--off);font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+[dir=rtl] .btn{letter-spacing:0;font-size:15px}
+.btn:hover{background:transparent;color:var(--black)}
+.btn.ghost{background:transparent;color:var(--black)}
+.btn.ghost:hover{background:var(--black);color:var(--off)}
+.btn.light{background:var(--off);color:var(--black);border-color:var(--off)}
+.btn.light:hover{background:transparent;color:var(--off)}
+.btn.line-light{background:transparent;color:var(--off);border-color:rgba(245,242,236,.6)}
+.btn.line-light:hover{background:var(--off);color:var(--black)}
+.btn.wa{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
+.btn.wa:hover{background:#17603a}
+.tf{font-family:'Noto Sans Tifinagh',sans-serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+input,select,textarea{font:16px var(--sans);color:var(--black);background:#fff;border:1px solid var(--line);border-radius:0;min-height:48px;padding:10px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.motif{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 6 L50 28 L28 50 L6 28 Z M28 18 L38 28 L28 38 L18 28 Z' fill='none' stroke='%23D8CBB8' stroke-width='1'/%3E%3C/svg%3E")}
+@view-transition{navigation:auto}
+@supports (animation-timeline:view()){
+  .reveal{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rv{from{opacity:.6;transform:translateY(18px)}}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<slot />
+<Header lang={lang} path={path} />
+<main id="main"><slot /></main>
+<Footer lang={lang} />
+<Bag lang={lang} />
 </body>
 </html>
