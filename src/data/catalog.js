@@ -82,3 +82,6 @@ export function tierLabel(tiers, i) {
 export const fmt = (n) => '\u2066' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' DH\u2069';
 export const minPrice = (type) => TIERS[type] ? TIERS[type][TIERS[type].length - 1][1] : null;
 export const img = (f) => `/img/${f}.webp`;
+
+// Colour previews: real photos with the garment colour changed (shown with a note)
+export const VARIANTS = {"butterflies-and-flowers-hoodie": ["black", "brown", "pink"], "cherry-blossom-hoodie": ["brown", "burgundy", "pink"], "good-vibes-set": ["black", "brown", "burgundy"], "imi-ouaddar-surf-hoodie": ["black", "burgundy", "pink"], "imi-ouaddar-tee": ["black", "burgundy", "pink", "yellow"], "queen-set": ["black", "brown", "burgundy", "white"], "taghazout-skate-crew-tee": ["burgundy", "pink", "white"]};

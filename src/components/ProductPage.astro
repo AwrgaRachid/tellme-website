@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { UI, ROOT, WA } from '../data/ui.js';
-import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, fmt, tierLabel, img } from '../data/catalog.js';
+import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, VARIANTS, fmt, tierLabel, img } from '../data/catalog.js';
 const { lang, p } = Astro.props;
 const t = UI[lang], pp = t.pp;
 const home = ROOT[lang];
 const T = TYPES[p.type], tiers = TIERS[p.type];
 const desc = p.d[lang];
 const photoColors = [...new Set(p.images.map((x) => x[1]))];
-const colors = [...photoColors, ...T.colors.filter((c) => !photoColors.includes(c))];
+const sims = (VARIANTS[p.id] || []).filter((c) => !photoColors.includes(c));
+const colors = [...photoColors, ...sims, ...T.colors.filter((c) => !photoColors.includes(c) && !sims.includes(c))];
 const related = [...PRODUCTS.filter((x) => x.type === p.type && x.id !== p.id), ...PRODUCTS.filter((x) => x.type !== p.type)].slice(0, 4);
 const site = Astro.site;
 const ld = {
@@ -17,7 +18,7 @@ const ld = {
   material: T.spec[lang].join(', '),
   ...(tiers ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'MAD', lowPrice: tiers[tiers.length - 1][1], highPrice: tiers[0][1], offerCount: tiers.length, url: new URL(`${home}p/${p.id}/`, site).href } } : {}),
 };
-const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, tn: TYPE_NAME[lang][p.type], cn: COLOR_NAME[lang], pp, onreq: t.bag.onreq, shot: Object.fromEntries(p.images.map(([f, c]) => [c, img(f)])), first: img(p.images[0][0]) };
+const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, tn: TYPE_NAME[lang][p.type], cn: COLOR_NAME[lang], pp, onreq: t.bag.onreq, shot: { ...Object.fromEntries(sims.map((c) => [c, `/img/var/${p.id}-${c}.webp`])), ...Object.fromEntries(p.images.map(([f, c]) => [c, img(f)])) }, sims, first: img(p.images[0][0]) };
 ---
 <Base lang={lang} path={`p/${p.id}/`} title={`${p.name} — ${TYPE_NAME[lang][p.type]} | TELLME`} desc={`${desc} ${T.spec[lang].join(' · ')}.`} ld={ld} image={img(p.images[0][0])}>
 <style is:global>
@@ -68,7 +69,7 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
       <p style="margin:0">{desc}</p>
       <div class="opt"><span>{t.calc.color} · <em id="cname" style="font-style:normal;color:var(--stone)">{COLOR_NAME[lang][colors[0]]}</em></span>
         <div class="sw" role="group">{colors.map((c, i) => <button aria-pressed={i === 0 ? 'true' : 'false'} data-c={c} style={`background:${COLORS[c]}`} aria-label={COLOR_NAME[lang][c]}></button>)}</div>
-        {colors.length > photoColors.length && <p class="note" style="margin-top:8px">{pp.custom}</p>}</div>
+        {colors.length > photoColors.length && <p class="note" style="margin-top:8px">{pp.custom}</p>}<p class="note" id="simnote" hidden style="margin-top:6px;color:var(--gold)">{pp.sim}</p></div>
       {T.sizes && <div class="opt"><span>{pp.size}</span><div class="szs" role="group">{SIZES.map((s) => <button aria-pressed={s === 'M' ? 'true' : 'false'} data-s={s}>{s}</button>)}</div>
         <details style="border:0;padding-top:10px"><summary>{pp.guide}</summary><p class="note" style="margin-top:8px">{pp.guideT}</p></details></div>}
       <div class="opt"><span>{pp.qty}</span><div class="qty"><button type="button" id="qm" aria-label="−">−</button><input id="qv" type="number" min="1" value="1" inputmode="numeric" aria-label={pp.qty}><button type="button" id="qp" aria-label="+">+</button></div></div>
@@ -97,11 +98,12 @@ function upd(){const n=q(),u=unit(n);
   const lines=[D.pp.wa+' — TELLME',`• ${D.name} (${D.tn})`,`• ${D.cn[color]}`+(size?` · ${size}`:''),`• × ${n}`+(u!=null?` · ${fmt(u)}/pc = ${fmt(u*n)}`:` · ${D.onreq}`),location.href];
   $('wa').href=`https://wa.me/${D.WA}?text=${encodeURIComponent(lines.join('\n'))}`}
 document.querySelector('.sw')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;
-  document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cname').textContent=D.cn[color];if(D.shot[color])main.src=D.shot[color];upd()});
+  document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cname').textContent=D.cn[color];main.src=D.shot[color]||D.first;$('simnote').hidden=!D.sims.includes(color);upd()});
 document.querySelector('.szs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;document.querySelectorAll('.szs button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
 document.querySelector('.thumbs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;main.src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))});
 $('qm').onclick=()=>{$('qv').value=Math.max(1,q()-1);upd()};$('qp').onclick=()=>{$('qv').value=q()+1;upd()};$('qv').addEventListener('input',upd);
 $('add').onclick=()=>window.TMBag&&TMBag.add({id:D.id,type:D.type,name:D.name,color,size,qty:q(),img:D.shot[color]||D.first});
+Object.values(D.shot).forEach(s=>{const i=new Image();i.src=s});
 upd();
 }
 </script>
