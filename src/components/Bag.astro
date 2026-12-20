@@ -10,16 +10,16 @@ const data = { WA, TIERS, SHIPPING, tn: TYPE_NAME[lang], cn: COLOR_NAME[lang], b
 .bag[open]{display:flex;flex-direction:column}
 .bag::backdrop{background:rgba(23,23,23,.45)}
 .bag .top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.bag .top h2{font-family:var(--serif);font-size:30px}
+.bag .top h2{font-family:var(--serif);font-weight:900;font-size:26px}
 .bag .items{flex:1;overflow:auto;padding:8px 20px}
 .bag .it{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
 .bag .it img{width:76px;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
 .bag .it b{display:block;font-size:15px}
 .bag .it small{display:block;color:var(--stone);font-size:13px}
 .bag .it .q{display:flex;align-items:center;gap:6px;margin-top:8px}
-.bag .it .q button{width:32px;height:32px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.bag .it .q button{width:32px;height:32px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
 .bag .it .rm{background:none;border:0;color:var(--stone);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px 0}
-.bag .sum{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px;background:#fff}
+.bag .sum{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;gap:10px;background:var(--card)}
 .bag .sum .r{display:flex;justify-content:space-between;gap:12px}
 .bag .sum .r.t{font-size:18px;font-weight:700}
 .bag .sum small{color:var(--stone)}
@@ -27,9 +27,9 @@ const data = { WA, TIERS, SHIPPING, tn: TYPE_NAME[lang], cn: COLOR_NAME[lang], b
 .bag .del label{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px;font-weight:500;cursor:pointer}
 .bag .del input{width:auto;min-height:0}
 .bag .empty{padding:40px 0;color:var(--stone);text-align:center}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--black);color:var(--off);padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--gold);color:#0b0b0b;border-radius:999px;padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.fab{position:fixed;inset-inline-end:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:50%;background:#1f7a4a;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(23,23,23,.25)}
+.fab{position:fixed;inset-inline-end:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:50%;background:#1f7a4a;color:var(--card2);display:grid;place-items:center;box-shadow:0 10px 30px rgba(23,23,23,.25)}
 </style>
 <dialog class="bag" id="bag" aria-label={b.t}>
   <div class="top"><h2>{b.t}</h2><button class="bagbtn" id="bagClose" aria-label="✕">✕</button></div>

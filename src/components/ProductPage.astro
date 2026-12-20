@@ -25,14 +25,14 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
 .crumb a{text-decoration:none}
 .pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .pd .g{display:grid;gap:12px}
-.pd .g .main{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft)}
+.pd .g .main{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);border-radius:18px}
 .pd .thumbs{display:flex;gap:10px}
 .pd .thumbs button{width:84px;aspect-ratio:3/4;padding:0;border:1px solid transparent;background:var(--soft);cursor:pointer}
-.pd .thumbs button[aria-current=true]{border-color:var(--black)}
+.pd .thumbs button[aria-current=true]{border-color:var(--gold)}
 .pd .thumbs img{width:100%;height:100%;object-fit:cover}
 .pd .info{position:sticky;top:96px;display:grid;gap:22px}
-.pd h1{font-family:var(--serif);font-size:clamp(38px,4.4vw,60px);font-weight:500}
-.pd .price{font-size:22px;font-weight:600}
+.pd h1{font-family:var(--serif);font-size:clamp(34px,4vw,54px);font-weight:900;letter-spacing:-.02em}
+.pd .price{font-size:26px;font-weight:900;color:var(--gold)}
 .pd .price small{display:block;font-size:14px;color:var(--stone);font-weight:500;margin-top:2px}
 .opt>span{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
 [dir=rtl] .opt>span{letter-spacing:0;font-size:14px}
@@ -40,18 +40,18 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
 .sw button{width:40px;height:40px;border-radius:50%;border:1px solid #c9c1b4;cursor:pointer;outline-offset:3px}
 .sw button[aria-pressed=true]{outline:1.5px solid var(--black)}
 .szs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.szs button{min-height:46px;border:1px solid var(--line);background:#fff;font:600 14px var(--sans);cursor:pointer}
-.szs button[aria-pressed=true]{background:var(--black);color:var(--off);border-color:var(--black)}
-.qty{display:inline-flex;border:1px solid var(--line);background:#fff}
-.qty button{width:46px;height:46px;border:0;background:none;font-size:20px;cursor:pointer}
-.qty input{width:64px;border:0;text-align:center;min-height:46px}
+.szs button{min-height:46px;border-radius:10px;color:var(--black);border:1px solid #3a352f;background:var(--soft);font:600 14px var(--sans);cursor:pointer}
+.szs button[aria-pressed=true]{background:var(--gold);color:#0b0b0b;border-color:var(--gold)}
+.qty{display:inline-flex;border:1px solid #3a352f;background:var(--soft);border-radius:999px;overflow:hidden}
+.qty button{width:46px;height:46px;border:0;background:none;color:var(--black);font-size:20px;cursor:pointer}
+.qty input{width:64px;border:0;border-radius:0;text-align:center;min-height:46px;background:transparent}
 .pd .acts{display:grid;gap:10px}
 .pd details{border-top:1px solid var(--line);padding-top:14px}
 .pd summary{cursor:pointer;font-weight:600}
 .pd ul.spec{margin:10px 0 0;padding-inline-start:18px;color:var(--stone)}
 .pd table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
 .pd td{padding:8px 0;border-top:1px solid var(--line)}.pd td:last-child{text-align:end;font-weight:600}
-.pd tr.on td{background:var(--sand)}
+.pd tr.on td{background:var(--gold);color:#0b0b0b}
 .note{font-size:14px;color:var(--stone)}
 @media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}.pd .info{position:static}.szs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>

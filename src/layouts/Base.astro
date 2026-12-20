@@ -33,22 +33,23 @@ const store = {
 <meta property="og:url" content={urlFor(lang)}>
 <meta property="og:image" content={new URL(image, site).href}>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Sans+Tifinagh&display=swap" rel="stylesheet">
 <script type="application/ld+json" set:html={JSON.stringify(store)}></script>
 {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>}
 <style is:global>
 :root{
-  --black:#171717;--off:#F5F2EC;--sand:#D8CBB8;--stone:#77736E;--gold:#B8955A;
-  --line:#E3DCD0;--soft:#ECE6DC;--ink:var(--black);--bg:var(--off);
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
-  --sans:Manrope,'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:light;
+  /* dark TELLME look: --black = text (cream), --off = page (black) */
+  --black:#f3ead8;--off:#0b0b0b;--sand:#d4ae55;--stone:#b9ae9b;--gold:#d4ae55;
+  --line:#2c2823;--soft:#181614;--card:#141210;--card2:#24211e;--ink:var(--black);--bg:var(--off);
+  --serif:Archivo,'Noto Sans Arabic',system-ui,sans-serif;
+  --sans:Archivo,'Noto Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -58,7 +59,7 @@ img{max-width:100%;height:auto;display:block}
 [hidden]{display:none!important}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:500;line-height:1.05}
-.display{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+.display{font-family:var(--serif);font-weight:900;letter-spacing:-.02em}
 h2.display{font-size:clamp(36px,5.2vw,64px)}
 p{margin:0 0 12px}
 .band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,18px,env(safe-area-inset-left))}
@@ -66,20 +67,20 @@ p{margin:0 0 12px}
 .lead{color:var(--stone);font-size:17px;max-width:58ch}
 .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone);margin-bottom:16px;font-weight:600}
 [dir=rtl] .kicker{letter-spacing:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--black);background:var(--black);color:var(--off);font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--gold);background:var(--gold);color:#0b0b0b;border-radius:999px;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 [dir=rtl] .btn{letter-spacing:0;font-size:15px}
-.btn:hover{background:transparent;color:var(--black)}
-.btn.ghost{background:transparent;color:var(--black)}
-.btn.ghost:hover{background:var(--black);color:var(--off)}
-.btn.light{background:var(--off);color:var(--black);border-color:var(--off)}
-.btn.light:hover{background:transparent;color:var(--off)}
-.btn.line-light{background:transparent;color:var(--off);border-color:rgba(245,242,236,.6)}
-.btn.line-light:hover{background:var(--off);color:var(--black)}
-.btn.wa{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
-.btn.wa:hover{background:#17603a}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:#0b0b0b}
+.btn.light{background:var(--gold);color:#0b0b0b;border-color:var(--gold)}
+.btn.light:hover{background:transparent;color:var(--gold)}
+.btn.line-light{background:transparent;color:#f3ead8;border-color:rgba(243,234,216,.6)}
+.btn.line-light:hover{background:#f3ead8;color:#0b0b0b}
+.btn.wa{background:#25d366;border-color:#25d366;color:#06210f}
+.btn.wa:hover{background:#1fb859;color:#06210f}
 .tf{font-family:'Noto Sans Tifinagh',sans-serif}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-input,select,textarea{font:16px var(--sans);color:var(--black);background:#fff;border:1px solid var(--line);border-radius:0;min-height:48px;padding:10px 12px;width:100%}
+input,select,textarea{font:16px var(--sans);color:var(--black);background:var(--off);border:1px solid #3a352f;border-radius:10px;min-height:48px;padding:10px 12px;width:100%}
 textarea{min-height:96px;resize:vertical}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

@@ -7,28 +7,28 @@ const links = [['#shop', t.shop], ['#collections', t.coll], ['#story', t.story],
 const top = links.slice(0, 4);
 ---
 <style is:global>
-.hd{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hd{position:sticky;top:0;z-index:30;background:rgba(11,11,11,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .hd .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px max(5vw,18px);max-width:1440px;margin:0 auto}
 .hd nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 .hd nav a{text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 [dir=rtl] .hd nav a{letter-spacing:0;font-size:15px}
-.hd nav a:hover{color:var(--stone)}
+.hd nav a:hover{color:var(--gold)}
 .hd .logo{display:flex;align-items:center;gap:10px;text-decoration:none;justify-self:center}
 .hd .logo img{height:40px;width:auto}
-.hd .logo span{font-weight:700;letter-spacing:.32em;font-size:15px}
+.hd .logo span{font-weight:900;letter-spacing:.06em;font-size:20px}
 .hd .tools{display:flex;align-items:center;gap:6px;justify-self:end}
 .lang{display:flex}
 .lang a{min-width:40px;min-height:40px;display:grid;place-items:center;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--stone)}
-.lang a[aria-current=page]{color:var(--black);text-decoration:underline;text-underline-offset:6px}
+.lang a[aria-current=page]{color:#0b0b0b;background:var(--gold);border-radius:999px;text-decoration:none}
 .bagbtn{position:relative;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--black)}
-.bagbtn b{position:absolute;top:4px;inset-inline-end:2px;min-width:18px;height:18px;border-radius:9px;background:var(--black);color:var(--off);font-size:11px;display:grid;place-items:center;padding:0 4px}
+.bagbtn b{position:absolute;top:4px;inset-inline-end:2px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#0b0b0b;font-size:11px;display:grid;place-items:center;padding:0 4px}
 .bagbtn b:empty{display:none}
 .menubtn{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;place-items:center}
 .drawer-nav{border:0;padding:0;margin:0;width:min(88vw,380px);height:100dvh;max-height:none;background:var(--off);color:var(--black)}
 .drawer-nav::backdrop{background:rgba(23,23,23,.45)}
 .drawer-nav .top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
 .drawer-nav ul{list-style:none;margin:0;padding:12px 18px}
-.drawer-nav li a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:28px;text-decoration:none}
+.drawer-nav li a{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-weight:900;font-size:26px;text-decoration:none}
 [dir=rtl] .drawer-nav li a{font-family:'Noto Sans Arabic',sans-serif;font-size:22px}
 .drawer-nav .lang{padding:16px 18px;gap:6px}
 @media(max-width:1180px){.hd nav{display:none}.menubtn{display:grid}.hd .row{grid-template-columns:auto 1fr auto}.hd .logo{justify-self:center}.hd .logo span{display:none}}

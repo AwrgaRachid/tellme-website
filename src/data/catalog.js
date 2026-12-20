@@ -21,9 +21,9 @@ export const COLORS = {
 };
 
 export const TYPES = {
-  tee:  { colors: ['white', 'black', 'yellow', 'pink', 'burgundy'], sizes: true, spec: { fr: ['100% coton', '270 GSM', 'Impression DTF devant et dos incluse'], ar: ['قطن 100%', '270 GSM', 'طباعة DTF في الأمام والخلف مدمجة'], en: ['100% cotton', '270 GSM', 'Front and back DTF print included'] } },
-  hood: { colors: ['white', 'black', 'pink', 'burgundy', 'brown'], sizes: true, spec: { fr: ['Tissu turc', 'Molleton invisible', '320 GSM', 'Anti-bouloches'], ar: ['ثوب تركي', 'مولطون أنفيزيبل', '320 GSM', 'ما كيتحببش'], en: ['Turkish fabric', 'Invisible fleece', '320 GSM', 'Anti-pilling'] } },
-  set:  { colors: ['pink', 'black', 'white', 'burgundy', 'brown'], sizes: true, spec: { fr: ['Hoodie + pantalon baggy assortis', 'Tissu turc, 320 GSM (hoodie)'], ar: ['هودي + سروال باجي متناسقين', 'ثوب تركي، 320 GSM (الهودي)'], en: ['Matching hoodie + baggy pants', 'Turkish fabric, 320 GSM (hoodie)'] } },
+  tee:  { colors: ['white', 'black', 'yellow', 'pink', 'burgundy'], sizes: true, spec: { fr: ['100% coton', '⁦270 GSM⁩', 'Impression DTF devant et dos incluse'], ar: ['قطن ⁦100%⁩', '⁦270 GSM⁩', 'طباعة DTF في الأمام والخلف مدمجة'], en: ['100% cotton', '⁦270 GSM⁩', 'Front and back DTF print included'] } },
+  hood: { colors: ['white', 'black', 'pink', 'burgundy', 'brown'], sizes: true, spec: { fr: ['Tissu turc', 'Molleton invisible', '⁦320 GSM⁩', 'Anti-bouloches'], ar: ['ثوب تركي', 'مولطون أنفيزيبل', '⁦320 GSM⁩', 'ما كيتحببش'], en: ['Turkish fabric', 'Invisible fleece', '⁦320 GSM⁩', 'Anti-pilling'] } },
+  set:  { colors: ['pink', 'black', 'white', 'burgundy', 'brown'], sizes: true, spec: { fr: ['Hoodie + pantalon baggy assortis', 'Tissu turc, ⁦320 GSM⁩ (hoodie)'], ar: ['هودي + سروال باجي متناسقين', 'ثوب تركي، ⁦320 GSM⁩ (الهودي)'], en: ['Matching hoodie + baggy pants', 'Turkish fabric, ⁦320 GSM⁩ (hoodie)'] } },
   tote: { colors: ['natural'], sizes: false, spec: { fr: ['Toile de coton naturelle', 'Impression DTF'], ar: ['قماش قطني طبيعي', 'طباعة DTF'], en: ['Natural cotton canvas', 'DTF print'] } },
 };
 
