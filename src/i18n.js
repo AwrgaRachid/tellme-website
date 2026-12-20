@@ -89,7 +89,7 @@ export const EXTRA = {
       ['Où récupérer ma commande ?', "Au magasin TellMe, Hay Tafrat, Aourir (Agadir). Pour une livraison dans une autre ville, écrivez-nous sur WhatsApp."],
       ['Comment entretenir un vêtement imprimé ?', "Lavez-le à l'envers, à 30 °C maximum. Évitez le sèche-linge chaud et ne repassez pas directement sur l'impression."],
     ],
-    fab: 'Commander sur WhatsApp', nf: 'Page introuvable', nfl: "Cette page n'existe pas. Revenez à l'accueil ou écrivez-nous sur WhatsApp.", home: "Retour à l'accueil",
+    fab: 'Commander sur WhatsApp', lbc: 'Fermer', lbp: 'Précédent', lbn: 'Suivant', zoom: 'Agrandir', pick: 'Votre choix', nf: 'Page introuvable', nfl: "Cette page n'existe pas. Revenez à l'accueil ou écrivez-nous sur WhatsApp.", home: "Retour à l'accueil",
   },
   ar: {
     qt: 'جودة كتحس بيها ملي تلمسها', ql: 'كنختارو ثوب سميك كيدوم مع الوقت، ومن بعد كنطبعو بتقنية DTF: ألوان زاهية، تفاصيل دقيقة، وطباعة ناعمة كتمشي مع الثوب.',
@@ -103,7 +103,7 @@ export const EXTRA = {
       ['فين نستلم الطلب ديالي؟', 'فمحل TellMe، حي تافراط، أورير (أكادير). للتوصيل لمدينة أخرى، راسلنا فواتساب.'],
       ['كيفاش نحافظ على اللباس المطبوع؟', 'غسلو بالمقلوب، فـ30 درجة على الأكثر. تجنب المجفف السخون وما تكويش مباشرة على الطباعة.'],
     ],
-    fab: 'اطلب عبر واتساب', nf: 'الصفحة غير موجودة', nfl: 'هاد الصفحة ما كايناش. رجع للصفحة الرئيسية ولا راسلنا فواتساب.', home: 'الرجوع للرئيسية',
+    fab: 'اطلب عبر واتساب', lbc: 'إغلاق', lbp: 'السابق', lbn: 'التالي', zoom: 'تكبير', pick: 'اختيارك', nf: 'الصفحة غير موجودة', nfl: 'هاد الصفحة ما كايناش. رجع للصفحة الرئيسية ولا راسلنا فواتساب.', home: 'الرجوع للرئيسية',
   },
   en: {
     qt: 'Quality you can feel', ql: 'We pick thick fabrics that last, then print in DTF: vivid colours, fine detail, and a soft print that moves with the fabric.',
@@ -117,6 +117,6 @@ export const EXTRA = {
       ['Where do I pick up my order?', 'At the TellMe shop, Hay Tafrat, Aourir (Agadir). For delivery to another city, message us on WhatsApp.'],
       ['How do I care for a printed garment?', 'Wash it inside out at 30 °C max. Avoid a hot dryer and do not iron directly on the print.'],
     ],
-    fab: 'Order on WhatsApp', nf: 'Page not found', nfl: 'This page does not exist. Go back home or message us on WhatsApp.', home: 'Back to home',
+    fab: 'Order on WhatsApp', lbc: 'Close', lbp: 'Previous', lbn: 'Next', zoom: 'Enlarge', pick: 'Your pick', nf: 'Page not found', nfl: 'This page does not exist. Go back home or message us on WhatsApp.', home: 'Back to home',
   },
 };
