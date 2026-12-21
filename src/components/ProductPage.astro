@@ -28,8 +28,8 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
 .pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .pd .g{display:grid;gap:12px}
 .pd .g .main{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);border-radius:18px}
-.pd .thumbs{display:flex;gap:10px}
-.pd .thumbs button{width:84px;aspect-ratio:3/4;padding:0;border:1px solid transparent;background:var(--soft);cursor:pointer}
+.pd .thumbs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.pd .thumbs::-webkit-scrollbar{display:none}
+.pd .thumbs button{flex:none;width:72px;border-radius:10px;overflow:hidden;aspect-ratio:3/4;padding:0;border:1px solid transparent;background:var(--soft);cursor:pointer}
 .pd .thumbs button[aria-current=true]{border-color:var(--gold)}
 .pd .thumbs img{width:100%;height:100%;object-fit:cover}
 .pd .info{position:sticky;top:96px;display:grid;gap:22px}
@@ -62,7 +62,7 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
   <div class="pd">
     <div class="g">
       <img class="main" id="pimg" src={img(p.images[0][0])} alt={`${p.name} — ${TYPE_NAME[lang][p.type]}`} width="768" height="1024" fetchpriority="high">
-      {p.images.length > 1 && <div class="thumbs">{p.images.map(([f], i) => <button aria-current={i === 0 ? 'true' : 'false'} data-src={img(f)} aria-label={`${pp.photo} ${i + 1}`}><img src={img(f)} alt="" width="200" height="266" loading="lazy"></button>)}</div>}
+      {p.images.length > 1 && <div class="thumbs">{p.images.map(([f, c], i) => <button aria-current={i === 0 ? 'true' : 'false'} data-src={img(f)} data-c={c} aria-label={`${pp.photo} ${i + 1}`}><img src={img(f)} alt="" width="200" height="266" loading="lazy"></button>)}</div>}
     </div>
     <div class="info">
       <div><p class="kicker">{TYPE_NAME[lang][p.type]} · TELLME</p><h1>{p.name}</h1></div>
@@ -99,9 +99,9 @@ function upd(){const n=q(),u=unit(n);
   const lines=[D.pp.wa+' — TELLME',`• ${D.name} (${D.tn})`,`• ${D.cn[color]}`+(size?` · ${size}`:''),`• × ${n}`+(u!=null?` · ${fmt(u)}/pc = ${fmt(u*n)}`:` · ${D.onreq}`),location.href];
   $('wa').href=`https://wa.me/${D.WA}?text=${encodeURIComponent(lines.join('\n'))}`}
 document.querySelector('.sw')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;
-  document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cname').textContent=D.cn[color];main.src=D.shot[color]||D.first;$('simnote').hidden=!D.sims.includes(color);upd()});
+  document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cname').textContent=D.cn[color];main.src=D.shot[color]||D.first;$('simnote').hidden=!D.sims.includes(color);document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x.dataset.src===D.shot[color]));upd()});
 document.querySelector('.szs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.s;document.querySelectorAll('.szs button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()});
-document.querySelector('.thumbs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;main.src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))});
+document.querySelector('.thumbs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;main.src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b));const s=document.querySelector(`.sw button[data-c="${b.dataset.c}"]`);if(s&&b.dataset.c!==color){color=b.dataset.c;document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===s));$('cname').textContent=D.cn[color];upd()}});
 $('qm').onclick=()=>{$('qv').value=Math.max(1,q()-1);upd()};$('qp').onclick=()=>{$('qv').value=q()+1;upd()};$('qv').addEventListener('input',upd);
 $('add').onclick=()=>window.TMBag&&TMBag.add({id:D.id,type:D.type,name:D.name,color,size,qty:q(),img:D.shot[color]||D.first});
 Object.values(D.shot).forEach(s=>{const i=new Image();i.src=s});

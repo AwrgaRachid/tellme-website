@@ -17,12 +17,12 @@ export const SHIPPING = { agadir: 10, morocco: 35 }; // MAD, cash on delivery
 
 export const COLORS = {
   white: '#f5f2ec', black: '#171717', yellow: '#efe39f', pink: '#e9a9b8',
-  burgundy: '#6b2131', brown: '#4a2f24', natural: '#e3d8c4',
+  burgundy: '#6b2131', brown: '#4a2f24', green: '#1f4a33', natural: '#e3d8c4',
 };
 
 export const TYPES = {
   tee:  { colors: ['white', 'black', 'yellow', 'pink', 'burgundy'], sizes: true, spec: { fr: ['100% coton', '⁦270 GSM⁩', 'Impression DTF devant et dos incluse'], ar: ['قطن ⁦100%⁩', '⁦270 GSM⁩', 'طباعة DTF في الأمام والخلف مدمجة'], en: ['100% cotton', '⁦270 GSM⁩', 'Front and back DTF print included'] } },
-  hood: { colors: ['white', 'black', 'pink', 'burgundy', 'brown'], sizes: true, spec: { fr: ['Tissu turc', 'Molleton invisible', '⁦320 GSM⁩', 'Anti-bouloches'], ar: ['ثوب تركي', 'مولطون أنفيزيبل', '⁦320 GSM⁩', 'ما كيتحببش'], en: ['Turkish fabric', 'Invisible fleece', '⁦320 GSM⁩', 'Anti-pilling'] } },
+  hood: { colors: ['white', 'black', 'pink', 'burgundy', 'brown', 'green'], sizes: true, spec: { fr: ['Tissu turc', 'Molleton invisible', '⁦320 GSM⁩', 'Anti-bouloches'], ar: ['ثوب تركي', 'مولطون أنفيزيبل', '⁦320 GSM⁩', 'ما كيتحببش'], en: ['Turkish fabric', 'Invisible fleece', '⁦320 GSM⁩', 'Anti-pilling'] } },
   set:  { colors: ['pink', 'black', 'white', 'burgundy', 'brown'], sizes: true, spec: { fr: ['Hoodie + pantalon baggy assortis', 'Tissu turc, ⁦320 GSM⁩ (hoodie)'], ar: ['هودي + سروال باجي متناسقين', 'ثوب تركي، ⁦320 GSM⁩ (الهودي)'], en: ['Matching hoodie + baggy pants', 'Turkish fabric, ⁦320 GSM⁩ (hoodie)'] } },
   tote: { colors: ['natural'], sizes: false, spec: { fr: ['Toile de coton naturelle', 'Impression DTF'], ar: ['قماش قطني طبيعي', 'طباعة DTF'], en: ['Natural cotton canvas', 'DTF print'] } },
 };
@@ -38,9 +38,9 @@ export const COLLECTION = {
   en: { tee: 'T-shirts', hood: 'Hoodies', set: 'Sets', tote: 'Accessories' },
 };
 export const COLOR_NAME = {
-  fr: { white: 'Blanc', black: 'Noir', yellow: 'Jaune', pink: 'Rose', burgundy: 'Bordeaux', brown: 'Marron', natural: 'Naturel' },
-  ar: { white: 'أبيض', black: 'أسود', yellow: 'أصفر', pink: 'وردي', burgundy: 'عنابي', brown: 'بني', natural: 'طبيعي' },
-  en: { white: 'White', black: 'Black', yellow: 'Yellow', pink: 'Pink', burgundy: 'Burgundy', brown: 'Brown', natural: 'Natural' },
+  fr: { white: 'Blanc', black: 'Noir', yellow: 'Jaune', pink: 'Rose', burgundy: 'Bordeaux', brown: 'Marron', green: 'Vert', natural: 'Naturel' },
+  ar: { white: 'أبيض', black: 'أسود', yellow: 'أصفر', pink: 'وردي', burgundy: 'عنابي', brown: 'بني', green: 'أخضر', natural: 'طبيعي' },
+  en: { white: 'White', black: 'Black', yellow: 'Yellow', pink: 'Pink', burgundy: 'Burgundy', brown: 'Brown', green: 'Green', natural: 'Natural' },
 };
 
 // images: [file, colour shown] — real TELLME photos only
@@ -51,8 +51,8 @@ export const PRODUCTS = [
     d: { fr: "Un hommage aux skateurs de Taghazout : coucher de soleil, bowl et « Good times on four wheels ».", ar: 'تحية لسكيترز تغازوت: غروب الشمس، السكيت بارك و«Good times on four wheels».', en: 'A tribute to the Taghazout skate crew: sunset, bowl and "Good times on four wheels".' } },
   { id: 'imi-ouaddar-surf-hoodie', type: 'hood', name: 'Imi Ouaddar — Surf Morocco', images: [['hood-imi-surf-brown', 'brown']],
     d: { fr: 'Un surfeur, le soleil et les palmiers en ligne claire sur un hoodie marron profond.', ar: 'سورفر، الشمس والنخيل بخط فاتح على هودي بني غامق.', en: 'A surfer, the sun and palms in a clean line on a deep brown hoodie.' } },
-  { id: 'butterflies-and-flowers-hoodie', type: 'hood', name: 'Butterflies and Flowers', images: [['hood-butterfly-burgundy', 'burgundy']],
-    d: { fr: 'Un papillon mi-fleurs, mi-ailes, en blanc sur bordeaux. Doux et élégant.', ar: 'فراشة نصها ورود ونصها جناح، بالأبيض على العنابي.', en: 'A butterfly, half flowers, half wings, in white on burgundy.' } },
+  { id: 'butterflies-and-flowers-hoodie', type: 'hood', name: 'Butterflies and Flowers', images: [['hood-butterfly-burgundy', 'burgundy'], ['hood-butterfly-green', 'green'], ['hood-butterfly-black', 'black'], ['hood-butterfly-brown', 'brown'], ['hood-butterfly-pink', 'pink'], ['hood-butterfly-white', 'white']],
+    d: { fr: 'Un papillon mi-fleurs, mi-ailes. Doux et élégant, en six couleurs.', ar: 'فراشة نصها ورود ونصها جناح. ناعمة وأنيقة، بستة ألوان.', en: 'A butterfly, half flowers, half wings. Soft and elegant, in six colours.' } },
   { id: 'cherry-blossom-hoodie', type: 'hood', name: 'Cherry Blossom', images: [['hood-cherry-black', 'black'], ['hood-cherry-white', 'white']],
     d: { fr: 'Branche de cerisier sous la lune au dos, fleurs sur la manche.', ar: 'غصن الكرز تحت القمر في الظهر، والورود على الكم.', en: 'A cherry branch under the moon on the back, blossoms down the sleeve.' } },
   { id: 'good-vibes-set', type: 'set', name: 'Good Vibes', images: [['set-goodvibes-pink-beach', 'pink'], ['set-goodvibes-pink', 'pink']],
