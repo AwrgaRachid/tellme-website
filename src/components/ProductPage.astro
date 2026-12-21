@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { UI, ROOT, WA } from '../data/ui.js';
-import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, VARIANTS, fmt, tierLabel, img } from '../data/catalog.js';
+import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, fmt, tierLabel, img } from '../data/catalog.js';
 const { lang, p } = Astro.props;
 const t = UI[lang], pp = t.pp;
 const home = ROOT[lang];
 const T = TYPES[p.type], tiers = TIERS[p.type];
 const desc = p.d[lang];
 const photoColors = [...new Set(p.images.map((x) => x[1]))];
-const sims = (VARIANTS[p.id] || []).filter((c) => !photoColors.includes(c));
-const colors = [...photoColors, ...sims, ...T.colors.filter((c) => !photoColors.includes(c) && !sims.includes(c))];
+// Only colours with a real photo. Add more by adding photos to p.images in catalog.js
+const sims = [];
+const colors = photoColors;
 const related = [...PRODUCTS.filter((x) => x.type === p.type && x.id !== p.id), ...PRODUCTS.filter((x) => x.type !== p.type)].slice(0, 4);
 const site = Astro.site;
 const ld = {
@@ -18,7 +19,7 @@ const ld = {
   material: T.spec[lang].join(', '),
   ...(tiers ? { offers: { '@type': 'AggregateOffer', priceCurrency: 'MAD', lowPrice: tiers[tiers.length - 1][1], highPrice: tiers[0][1], offerCount: tiers.length, url: new URL(`${home}p/${p.id}/`, site).href } } : {}),
 };
-const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, tn: TYPE_NAME[lang][p.type], cn: COLOR_NAME[lang], pp, onreq: t.bag.onreq, shot: { ...Object.fromEntries(sims.map((c) => [c, `/img/var/${p.id}-${c}.webp`])), ...Object.fromEntries(p.images.map(([f, c]) => [c, img(f)])) }, sims, first: img(p.images[0][0]) };
+const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, tn: TYPE_NAME[lang][p.type], cn: COLOR_NAME[lang], pp, onreq: t.bag.onreq, shot: Object.fromEntries(p.images.map(([f, c]) => [c, img(f)])), sims, first: img(p.images[0][0]) };
 ---
 <Base lang={lang} path={`p/${p.id}/`} title={`${p.name} — ${TYPE_NAME[lang][p.type]} | TELLME`} desc={`${desc} ${T.spec[lang].join(' · ')}.`} ld={ld} image={img(p.images[0][0])}>
 <style is:global>
