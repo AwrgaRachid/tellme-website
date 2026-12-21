@@ -60,7 +60,7 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
   <nav class="crumb" aria-label="breadcrumb"><a href={home}>{pp.home}</a> / <a href={home + '#shop'}>{COLLECTION[lang][p.type]}</a> / {p.name}</nav>
   <div class="pd">
     <div class="g">
-      <img class="main" id="main" src={img(p.images[0][0])} alt={`${p.name} — ${TYPE_NAME[lang][p.type]}`} width="768" height="1024" fetchpriority="high">
+      <img class="main" id="pimg" src={img(p.images[0][0])} alt={`${p.name} — ${TYPE_NAME[lang][p.type]}`} width="768" height="1024" fetchpriority="high">
       {p.images.length > 1 && <div class="thumbs">{p.images.map(([f], i) => <button aria-current={i === 0 ? 'true' : 'false'} data-src={img(f)} aria-label={`${pp.photo} ${i + 1}`}><img src={img(f)} alt="" width="200" height="266" loading="lazy"></button>)}</div>}
     </div>
     <div class="info">
@@ -89,7 +89,7 @@ const data = { WA, id: p.id, type: p.type, name: p.name, tiers, sizes: T.sizes, 
 <script is:inline define:vars={{ data }}>
 {
 const D=data,$=i=>document.getElementById(i),fmt=n=>'\u2066'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' DH\u2069';
-let color=document.querySelector('.sw button')?.dataset.c,size=D.sizes?'M':'',main=$('main');
+let color=document.querySelector('.sw button')?.dataset.c,size=D.sizes?'M':'',main=$("pimg");
 const unit=q=>{if(!D.tiers)return null;let p=D.tiers[0][1];for(const[m,v]of D.tiers)if(q>=m)p=v;return p};
 const q=()=>Math.max(1,parseInt($('qv').value)||1);
 function upd(){const n=q(),u=unit(n);
