@@ -1,5 +1,6 @@
 ---
 import { UI, ROOT, WA } from '../data/ui.js';
+import Rack from './Rack.astro';
 import { PRODUCTS, TIERS, TYPES, TYPE_NAME, COLLECTION, COLOR_NAME, COLORS, SIZES, SHIPPING, fmt, minPrice, tierLabel, img } from '../data/catalog.js';
 const { lang } = Astro.props;
 const t = UI[lang];
@@ -167,6 +168,8 @@ const calcData = {
 <div class="rail" aria-hidden="true"><div class="track">
   {[...PRODUCTS, ...PRODUCTS].map((p) => <a href={pp(p)} tabindex="-1"><img src={img(p.images[0][0])} alt="" loading="lazy" width="300" height="400"></a>)}
 </div></div>
+
+<Rack lang={lang} />
 
 <!-- C. Collections -->
 <section id="collections" class="band"><div class="in">

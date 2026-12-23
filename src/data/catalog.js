@@ -83,3 +83,12 @@ export const fmt = (n) => '\u2066' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, 
 export const minPrice = (type) => TIERS[type] ? TIERS[type][TIERS[type].length - 1][1] : null;
 export const img = (f) => `/img/${f}.webp`;
 
+
+// Hanger rack: garment cut-outs (transparent PNG/WebP in /img/cut/), per colour
+export const RACK = [
+  { id: 'butterflies-and-flowers-hoodie', cuts: { burgundy: 'hood-butterfly-burgundy', green: 'hood-butterfly-green', black: 'hood-butterfly-black', brown: 'hood-butterfly-brown', pink: 'hood-butterfly-pink', white: 'hood-butterfly-white' } },
+  { id: 'imi-ouaddar-tee', cuts: { white: 'tee-imi-white' } },
+  { id: 'cherry-blossom-hoodie', cuts: { black: 'hood-cherry-black', white: 'hood-cherry-white' } },
+  { id: 'taghazout-skate-crew-tee', cuts: { yellow: 'tee-taghazout-yellow' } },
+  { id: 'imi-ouaddar-surf-hoodie', cuts: { brown: 'hood-imi-surf-brown' } },
+];
