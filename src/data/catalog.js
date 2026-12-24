@@ -84,11 +84,12 @@ export const minPrice = (type) => TIERS[type] ? TIERS[type][TIERS[type].length -
 export const img = (f) => `/img/${f}.webp`;
 
 
-// Hanger rack: garment cut-outs (transparent PNG/WebP in /img/cut/), per colour
+// Hanger rack. For each colour: rail = side view on the rail, front / back = views in the product stage.
+// Cut-outs (transparent WebP) live in /img/cut/. Missing views fall back to the ones available.
 export const RACK = [
-  { id: 'butterflies-and-flowers-hoodie', cuts: { burgundy: 'hood-butterfly-burgundy', green: 'hood-butterfly-green', black: 'hood-butterfly-black', brown: 'hood-butterfly-brown', pink: 'hood-butterfly-pink', white: 'hood-butterfly-white' } },
-  { id: 'imi-ouaddar-tee', cuts: { white: 'tee-imi-white' } },
-  { id: 'cherry-blossom-hoodie', cuts: { black: 'hood-cherry-black', white: 'hood-cherry-white' } },
-  { id: 'taghazout-skate-crew-tee', cuts: { yellow: 'tee-taghazout-yellow' } },
-  { id: 'imi-ouaddar-surf-hoodie', cuts: { brown: 'hood-imi-surf-brown' } },
+  { id: 'butterflies-and-flowers-hoodie', views: { burgundy: { front: 'hood-butterfly-burgundy' }, green: { front: 'hood-butterfly-green' }, black: { front: 'hood-butterfly-black' }, brown: { front: 'hood-butterfly-brown' }, pink: { front: 'hood-butterfly-pink' }, white: { front: 'hood-butterfly-white' } } },
+  { id: 'cherry-blossom-hoodie', views: { black: { back: 'hood-cherry-black' }, white: { back: 'hood-cherry-white' } } },
+  { id: 'imi-ouaddar-surf-hoodie', views: { brown: { front: 'hood-imi-surf-brown' } } },
+  { id: 'imi-ouaddar-tee', views: { white: { back: 'tee-imi-white' } } },
+  { id: 'taghazout-skate-crew-tee', views: { yellow: { back: 'tee-taghazout-yellow' } } },
 ];
